@@ -19,8 +19,8 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 
 In order for crash reports to be symbolicated, you need to upload your dSYM files to Shake.
 
-Unsymbolicated crash reports will appear in the special section of your Shake dashboard.
-You will see UUIDs of the required dSYM files which you can then find on your system.
+Until the dSYM files of a build are uploaded, the stack traces of its crash reports stay unsymbolicated:
+you see memory addresses instead of names. After you upload the dSYM files, those crash reports are symbolicated.
 
 ## Enable dSYM files for debug builds
 
