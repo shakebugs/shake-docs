@@ -17,9 +17,18 @@ Other platforms → &nbsp;
 
 What would you like us to build next? Upvote upcoming features and suggest new ideas on the [Public feedback board](https://feedback.shakebugs.com/).
 
+## 18.2.0
+<span class="tag-button">November 13, 2026</span>&nbsp;&nbsp;
+<span class="tag-button green-tag-button">Latest version</span>
+
+#### What's new
+
+Shake now reports crashes in your Dart code. Uncaught errors are sent to the **Crashes** tab on your Shake dashboard, together with the crashes in the native part of your app, and you can ask your users to describe them.
+
+Upload your debug files to see readable stack traces. The `dart run shake_flutter:upload_symbols` command uploads Dart symbols, mapping and dSYM files. Learn more in [Debug files](/flutter/crash-reports/debug-files).
+
 ## 18.0.0
 <span class="tag-button">October 1, 2026</span>&nbsp;&nbsp;
-<span class="tag-button green-tag-button">Latest version</span>
 
 #### What's new
 

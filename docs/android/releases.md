@@ -17,9 +17,16 @@ Other platforms →&nbsp;
 
 What would you like us to build next? Upvote upcoming features and suggest new ideas on the [Public feedback board](https://feedback.shakebugs.com/).
 
+## 18.2.0
+<span class="tag-button">November 13, 2026</span>&nbsp;&nbsp;
+<span class="tag-button green-tag-button">Latest version</span>
+
+#### What's new
+
+We added support for React Native and Flutter crash reporting.
+
 ## 18.1.0
 <span class="tag-button">October 27, 2026</span>&nbsp;&nbsp;
-<span class="tag-button green-tag-button">Latest version</span>
 
 #### What's new
 
