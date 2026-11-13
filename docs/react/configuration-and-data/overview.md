@@ -15,16 +15,18 @@ You're viewing the React Native docs. Other platforms → &nbsp;
 
 ## Introduction
 
-Whatever you tweak, your configuration settings apply to the [Feedback](/react/user-feedback/overview) module.
+Whatever you tweak, your configuration settings apply to all Shake modules:
+* [Feedback](/docs/react/user-feedback/overview)
+* [Crashes](/docs/react/crash-reports/overview)
 
 ## Elements of the New ticket screen
 
-Your users send you their feedback from the New ticket screen. Read how to customize it:
+Your users send you their feedback and crash reports from the New ticket screen. Read how to customize it:
 * [Custom forms](/docs/react/configuration-and-data/custom-forms)
 
 ## Collected data
 
-Shake attaches useful data to user feedback. Read all about it:
+Shake attaches useful data both to user feedback and crash reports. Read all about it:
 
 <div class="featuresList">
     <div>

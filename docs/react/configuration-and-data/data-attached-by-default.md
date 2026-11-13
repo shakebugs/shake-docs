@@ -4,7 +4,7 @@ title: Data attached by default
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
->This is the data Shake automatically attaches to every ticket you receive.
+>This is the data Shake automatically attaches to every ticket you receive, whether it's user feedback or a crash report.
 All of this is done out of the box, you don't need to code anything.
 
 <p class="p2 mt-40">
@@ -159,6 +159,13 @@ You're viewing the React Native docs. Other platforms → &nbsp;
             src={useBaseUrl('img/alarm-clock-time-fast.svg')}
         />
         <p class="p2">Timeline of console logs</p>
+    </div>
+    <div>
+        <img
+            class="small-visual-icon"
+            src={useBaseUrl('img/code-test-error.svg')}
+        />
+        <p class="p2">Crash report stack trace</p>
     </div>
     <div>
         <img

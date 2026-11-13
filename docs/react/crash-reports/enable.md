@@ -54,5 +54,5 @@ and Shake no longer sees those errors.
 
 :::
 
-Set up [symbolication](/react/crash-reports/symbolicate)
+Upload the [debug files](/react/crash-reports/debug-files) of your release builds
 and then [test crash reporting](/react/crash-reports/test-it-out) in your app.

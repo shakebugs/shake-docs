@@ -29,5 +29,5 @@ and Shake no longer sees those errors.
 
 :::
 
-Set up [symbolication](/flutter/crash-reports/symbolicate)
+Upload the [debug files](/flutter/crash-reports/debug-files) of your release builds
 and then [test crash reporting](/flutter/crash-reports/test-it-out) in your app.

@@ -254,7 +254,7 @@ module.exports = {
           items: [
             'flutter/crash-reports/overview',
             'flutter/crash-reports/enable',
-            'flutter/crash-reports/symbolicate',
+            'flutter/crash-reports/debug-files',
             'flutter/crash-reports/test-it-out',
             'flutter/crash-reports/ask-for-description',
             'flutter/crash-reports/handling-error'
@@ -351,7 +351,7 @@ module.exports = {
           items: [
             'react/crash-reports/overview',
             'react/crash-reports/enable',
-            'react/crash-reports/symbolicate',
+            'react/crash-reports/debug-files',
             'react/crash-reports/test-it-out',
             'react/crash-reports/ask-for-description',
             'react/crash-reports/handling-error'

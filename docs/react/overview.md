@@ -4,7 +4,7 @@ title: Overview
 ---
 
 ## Modules
-> Shake React Native SDK has two modules that work together nicely. Use any one of them, or both — whatever suits your needs.
+> Shake React Native SDK has three modules that work together nicely. Use one, all or any combination of them — whatever suits your needs.
 
 <p class="p2 mt-40">
 You're viewing the React Native docs. Other platforms → &nbsp;
@@ -29,6 +29,13 @@ You're viewing the React Native docs. Other platforms → &nbsp;
             <img src="/docs/img/module-users@2x.png" alt="Users module"/>
             <h3>Users</h3>
             <p>List of all your app users, their attributes and reported tickets, plus live chat.</p>
+        </a>
+    </div>
+    <div>
+        <a href="/docs/react/crash-reports/overview">
+            <img src="/docs/img/module-crash-reports@2x.png" alt="Crashes module"/>
+            <h3>Crashes</h3>
+            <p>Receive stack trace, logs, users’ comments and more whenever your app crashes.</p>
         </a>
     </div>
 </div>

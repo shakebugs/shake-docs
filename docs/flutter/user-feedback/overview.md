@@ -43,7 +43,10 @@ To get you started, here are just two examples:
 
 ## Shared configuration
 
-All user feedback comes to you with an [auto screenshot](/flutter/configuration-and-data/auto-screenshot.md),
+Just like the [Crashes](/flutter/crash-reports/overview.md) module, the Feedback module pulls your
+[Configuration and data](/flutter/configuration-and-data/overview.md) settings.
+
+This means that all user feedback comes to you with an [auto screenshot](/flutter/configuration-and-data/auto-screenshot.md),
 an [auto screen recording](/flutter/configuration-and-data/auto-screen-recording.md)
 of what happened before the ticket was submitted, [activity history](/flutter/configuration-and-data/activity-history.md) and other useful data.
 

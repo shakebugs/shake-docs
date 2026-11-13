@@ -11,8 +11,8 @@ import TabItem from '@theme/TabItem';
 <p class="p2 mt-40">
 You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/deobfuscation">Android</a>&nbsp;
-<a href="/docs/flutter/crash-reports/symbolicate">Flutter</a>&nbsp;
-<a href="/docs/react/crash-reports/symbolicate">React Native</a>&nbsp;
+<a href="/docs/flutter/crash-reports/debug-files">Flutter</a>&nbsp;
+<a href="/docs/react/crash-reports/debug-files">React Native</a>&nbsp;
 </p>
 
 ## Introduction
@@ -70,6 +70,8 @@ Paste this script but make sure to replace `app-api-key` with the actual value y
 //highlight-next-line
 sh $(find $BUILD_DIR -name "upload-symbols.sh") --api_key <app-api-key> 
 ```
+
+The script uploads the dSYM files of every build that creates them.
 
 If your crash reports are not being symbolicated, make sure the script is working properly
 by doublechecking the Xcode Build log for Shake upload script errors.
