@@ -8,8 +8,9 @@ import TabItem from '@theme/TabItem';
 >Shake also detects app hangs — moments when your app's main thread freezes and stops responding to input.
 
 <p class="p2 mt-40">
-You're viewing the iOS docs. Other platform → &nbsp;
+You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/anrs/">Android</a>&nbsp;
+<a href="/docs/web/crash-reports/app-hangs/">Web</a>&nbsp;
 </p>
 
 ## Introduction

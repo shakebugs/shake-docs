@@ -13,6 +13,7 @@ You're viewing the React Native docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/test-it-out">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/test-it-out">Android</a>&nbsp;
 <a href="/docs/flutter/crash-reports/test-it-out">Flutter</a>&nbsp;
+<a href="/docs/web/crash-reports/test-it-out">Web</a>&nbsp;
 </p>
 
 
