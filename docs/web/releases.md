@@ -28,6 +28,8 @@ Shake now reports crashes in your web app. Uncaught errors are sent to the **Cra
 
 Shake also detects app hangs in Chrome, Edge and other Chromium browsers. Learn more in [App hangs](/web/crash-reports/app-hangs).
 
+Upload your source maps to see readable stack traces. The `@shakebugs/source-maps` plugin uploads them after every Vite or webpack build, and its command works with any build tool. Learn more in [Debug files](/web/crash-reports/debug-files).
+
 #### Bug fixes
 
 Fixed screenshots failing on pages that style pseudo-elements of images or form fields.

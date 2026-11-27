@@ -441,6 +441,7 @@ module.exports = {
           items: [
             'web/crash-reports/overview',
             'web/crash-reports/enable',
+            'web/crash-reports/debug-files',
             'web/crash-reports/test-it-out',
             'web/crash-reports/ask-for-description',
             'web/crash-reports/handling-error',

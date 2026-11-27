@@ -59,4 +59,5 @@ Load these scripts with the `crossorigin` attribute, and serve them with the `Ac
 
 :::
 
-[Test crash reporting](/web/crash-reports/test-it-out) in your app.
+Upload the [debug files](/web/crash-reports/debug-files) of your release builds
+and then [test crash reporting](/web/crash-reports/test-it-out) in your app.
