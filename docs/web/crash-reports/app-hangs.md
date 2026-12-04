@@ -11,6 +11,8 @@ import TabItem from '@theme/TabItem';
 You're viewing the Web docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/app-hangs/">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/anrs/">Android</a>&nbsp;
+<a href="/docs/react/crash-reports/anrs-and-app-hangs/">React Native</a>&nbsp;
+<a href="/docs/flutter/crash-reports/anrs-and-app-hangs/">Flutter</a>&nbsp;
 </p>
 
 ## Introduction
