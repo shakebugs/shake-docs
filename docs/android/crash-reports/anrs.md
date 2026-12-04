@@ -8,8 +8,10 @@ import TabItem from '@theme/TabItem';
 >Shake also detects ANRs — moments when your app's main thread freezes and stops responding to input.
 
 <p class="p2 mt-40">
-You're viewing the Android docs. Other platform →&nbsp;
+You're viewing the Android docs. Other platforms →&nbsp;
 <a href="/docs/ios/crash-reports/app-hangs/">iOS</a>&nbsp;
+<a href="/docs/react/crash-reports/anrs-and-app-hangs/">React Native</a>&nbsp;
+<a href="/docs/flutter/crash-reports/anrs-and-app-hangs/">Flutter</a>&nbsp;
 </p>
 
 ## Introduction
@@ -88,11 +90,36 @@ Shake.setAnrThresholdMs(5000)
   * The app **recovered** — the main thread started responding again, and the session continued.
   * The app was **terminated while frozen** — the system (or your user, by force-quitting) ended the app before it recovered. This is the more severe of the two, since the session was lost.
 
-:::note
+## Detect while debugging
 
-If a debugger is attached to your app, ANR detection is automatically suppressed. Pausing at a breakpoint freezes your main thread too, and Shake has no way to tell that apart from a real ANR — so testing this feature should be done on a build that isn't being debugged.
+If a debugger is attached to your app, ANR detection is automatically suppressed. Pausing at a breakpoint freezes your main thread too, and Shake has no way to tell that apart from a real ANR.
 
-:::
+To test ANRs while debugging, turn detection on for attached debuggers too. It's **disabled by default**, and once enabled, every pause at a breakpoint longer than your threshold is reported as an ANR, so enable it only while testing.
+
+<Tabs
+  groupId="android"
+  defaultValue="kotlin"
+  values={[
+    { label: 'Java', value: 'java'},
+    { label: 'Kotlin', value: 'kotlin'},
+  ]
+}>
+
+<TabItem value="java">
+
+```java title="App.java"
+// highlight-next-line
+Shake.setAnrDetectionWithDebuggerEnabled(true);
+```
+
+</TabItem><TabItem value="kotlin">
+
+```kotlin title="App.kt"
+// highlight-next-line
+Shake.setAnrDetectionWithDebuggerEnabled(true)
+```
+
+</TabItem></Tabs>
 
 ## Test it
 
@@ -155,7 +182,7 @@ public class MainActivity : Activity {
 
 </TabItem></Tabs>
 
-Run your app **without** a debugger attached, then tap the button and wait — your screen will freeze for 8 seconds before recovering.
+Run your app **without** a debugger attached (or [detect while debugging](#detect-while-debugging)), then tap the button and wait — your screen will freeze for 8 seconds before recovering.
 
 ## Visit your Shake dashboard
 

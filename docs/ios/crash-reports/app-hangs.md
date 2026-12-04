@@ -8,8 +8,10 @@ import TabItem from '@theme/TabItem';
 >Shake also detects app hangs — moments when your app's main thread freezes and stops responding to input.
 
 <p class="p2 mt-40">
-You're viewing the iOS docs. Other platform → &nbsp;
+You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/anrs/">Android</a>&nbsp;
+<a href="/docs/react/crash-reports/anrs-and-app-hangs/">React Native</a>&nbsp;
+<a href="/docs/flutter/crash-reports/anrs-and-app-hangs/">Flutter</a>&nbsp;
 </p>
 
 ## Introduction
@@ -88,11 +90,36 @@ Shake.configuration.anrThreshold = 5.0
   * The app **recovered** — the main thread started responding again, and the session continued.
   * The app was **terminated while frozen** — the system (or your user, by force-quitting) ended the app before it recovered. This is the more severe of the two, since the session was lost.
 
-:::note
+## Detect while debugging
 
-If a debugger is attached to your app, hang detection is automatically suppressed. Pausing at a breakpoint freezes your main thread too, and Shake has no way to tell that apart from a real hang — so testing this feature should be done on a build that isn't being debugged.
+If a debugger is attached to your app, hang detection is automatically suppressed. Pausing at a breakpoint freezes your main thread too, and Shake has no way to tell that apart from a real hang.
 
-:::
+To test app hangs while debugging, for example when running your app from Xcode, turn detection on for attached debuggers too. It's **disabled by default**, and once enabled, every pause at a breakpoint longer than your threshold is reported as an app hang, so enable it only while testing. Crashes are still not detected while a debugger is attached.
+
+<Tabs
+  groupId="ios"
+  defaultValue="swift"
+  values={[
+    { label: 'Objective-C', value: 'objectivec'},
+    { label: 'Swift', value: 'swift'},
+  ]
+}>
+
+<TabItem value="objectivec">
+
+```objectivec title="AppDelegate.m"
+// highlight-next-line
+SHKShake.configuration.isAnrDetectionWithDebuggerEnabled = YES;
+```
+
+</TabItem><TabItem value="swift">
+
+```swift title="AppDelegate.swift"
+// highlight-next-line
+Shake.configuration.isAnrDetectionWithDebuggerEnabled = true
+```
+
+</TabItem></Tabs>
 
 ## Test it
 
@@ -129,7 +156,7 @@ Hang detection is on by default, so just add a button that blocks the main threa
 
 </TabItem></Tabs>
 
-Run your app **without** a debugger attached, then tap the button and wait — your screen will freeze for 8 seconds before recovering.
+Run your app **without** a debugger attached (or [detect while debugging](#detect-while-debugging)), then tap the button and wait — your screen will freeze for 8 seconds before recovering.
 
 ## Visit your Shake dashboard
 
