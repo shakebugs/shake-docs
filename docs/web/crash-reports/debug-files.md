@@ -41,8 +41,11 @@ it writes the maps next to your scripts, but your scripts don't reference them, 
 | Rollup | `output: { sourcemap: 'hidden' }` |
 | esbuild | `sourcemap: 'external'` |
 | Create React App | on by default (`GENERATE_SOURCEMAP`) |
-| Next.js | `productionBrowserSourceMaps: true` in _next.config.js_ |
+| Nuxt | `sourcemap: { client: 'hidden' }` in _nuxt.config.ts_ |
+| Next.js | `productionBrowserSourceMaps: true` in _next.config.js_, and build with `next build --webpack` ([why](#nextjs)) |
 | Angular | `"sourceMap": { "scripts": true, "hidden": true }` in _angular.json_ |
+
+See [Frameworks](#frameworks) for the setup of each framework.
 
 The source maps are written to the output folder of your build, next to the scripts they belong to,
 for example _dist/assets/index-BVjxUgqy.js.map_. If you use the [Vite or webpack plugin](#during-the-build-recommended),
@@ -162,6 +165,7 @@ What the plugin does:
 * It uploads only the source maps this build created. Source maps left in the output folder by earlier builds aren't uploaded again.
 * It uploads after production builds only. The Vite dev server, server-side (SSR) builds, webpack development builds and watch builds upload nothing.
 * The source maps stay in your output folder. Set `deleteAfterUpload: true` to delete them after the upload, so you don't deploy them.
+* If your build writes no source maps, for example because your config turns them off, the build prints which setting to change.
 
 Without the api key the build uploads nothing. If an upload fails, the build prints a message starting with `SHAKE_SCRIPT` and goes on.
 Set `failBuildOnError: true` if you want it to fail the build instead.
@@ -208,6 +212,105 @@ If something goes wrong, the output starts with `SHAKE_SCRIPT` as well, and says
 | `--dry-run` | List the source maps, upload nothing |
 
 Run `npx @shakebugs/source-maps --help` to see all options.
+
+## Frameworks
+
+| Framework | Upload with |
+| --- | --- |
+| React, Vue, Svelte (Vite) | [The Vite plugin](#during-the-build-recommended), no other setup |
+| [SvelteKit](#sveltekit) | The Vite plugin |
+| [Nuxt](#nuxt) | The Vite plugin, and turn on client source maps |
+| [Angular](#angular) | [The command](#with-the-command), after `ng build` |
+| [Next.js](#nextjs) | [The command](#with-the-command), after `next build --webpack` |
+
+### SvelteKit
+
+Add the plugin next to `sveltekit()` in _vite.config.ts_. It uploads the source maps of the scripts that run in the browser.
+Your server code doesn't run in the browser, so its source maps aren't uploaded.
+
+```javascript title="vite.config.ts"
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineConfig({
+    // highlight-next-line
+    plugins: [sveltekit(), shakeSourceMaps({ appVersion: '1.2.0' })],
+});
+```
+
+### Nuxt
+
+Nuxt turns off the source maps of production builds, and the plugin doesn't override your Nuxt config.
+Turn on hidden client source maps, and add the plugin to `vite.plugins`:
+
+```javascript title="nuxt.config.ts"
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineNuxtConfig({
+    // highlight-start
+    sourcemap: { client: 'hidden' },
+    vite: { plugins: [shakeSourceMaps({ appVersion: '1.2.0' })] },
+    // highlight-end
+});
+```
+
+Only the source maps of the client build are uploaded. Without `sourcemap: { client: 'hidden' }` the build writes no source maps,
+and the plugin prints a message that says so.
+
+### Angular
+
+Angular doesn't take Vite or webpack plugins, so use the command after the build.
+
+Turn on hidden source maps in the production configuration of _angular.json_:
+
+```json title="angular.json"
+"configurations": {
+  "production": {
+    "sourceMap": { "scripts": true, "styles": false, "hidden": true }
+  }
+}
+```
+
+Then build and upload the source maps of the browser output:
+
+```bash title="Terminal"
+ng build
+// highlight-next-line
+SHAKE_API_KEY=<app-api-key> npx @shakebugs/source-maps upload dist/<project-name>/browser --app-version 1.2.0 --delete-after-upload
+```
+
+### Next.js
+
+Next.js doesn't take the plugin, so use the command after the build.
+
+Turn on browser source maps in _next.config.js_:
+
+```javascript title="next.config.js"
+module.exports = {
+    // highlight-next-line
+    productionBrowserSourceMaps: true,
+};
+```
+
+Then build with webpack and upload the source maps of the browser scripts in _.next/static_:
+
+```bash title="Terminal"
+next build --webpack
+// highlight-next-line
+SHAKE_API_KEY=<app-api-key> npx @shakebugs/source-maps upload .next/static --app-version 1.2.0 --delete-after-upload
+```
+
+Next.js has no hidden source maps: your scripts reference their maps, so browsers can load them. Use `--delete-after-upload` so you don't deploy them.
+
+:::note
+
+Builds with Turbopack, the default of `next build` since Next.js 16, aren't supported yet. Turbopack names a source map differently from its script,
+so Shake can't match the two. Build with `next build --webpack` until then.
+
+:::
 
 ## Script file names
 
