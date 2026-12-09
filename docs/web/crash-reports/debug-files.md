@@ -266,7 +266,8 @@ module.exports = {
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
-**Any other build**: turn on source maps in your build tool, and add the upload to the end of the `build` script in _package.json_:
+**Any other build**: turn on source maps in your build tool, hidden ones if it has them, so browsers never load them.
+Then add the upload to the end of the `build` script in _package.json_, with the folder your build writes the scripts to:
 
 ```json title="package.json"
 "scripts": {
@@ -275,16 +276,8 @@ You don't need to turn on source maps: the plugin does it, in a way that browser
 }
 ```
 
-| Build | Source maps | Output folder |
-| --- | --- | --- |
-| Create React App | On by default | _build_ |
-| Vue CLI | On by default | _dist_ |
-| Rollup | `output: { sourcemap: 'hidden' }` | your `output.dir` |
-| esbuild | `sourcemap: 'external'` | your `outdir` |
-
 The command uploads every source map in the folder, so the folder should hold only the files of this build.
-`--delete-after-upload` deletes the source maps after the upload. Create React App and Vue CLI scripts point to their source maps,
-so without it browsers would load them from your site.
+`--delete-after-upload` deletes the source maps after the upload, so you don't deploy them.
 
 </TabItem>
 
