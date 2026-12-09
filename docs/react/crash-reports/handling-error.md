@@ -12,6 +12,7 @@ You're viewing the React Native docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/handling-error">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/handling-error">Android</a>&nbsp;
 <a href="/docs/flutter/crash-reports/handling-error">Flutter</a>&nbsp;
+<a href="/docs/web/crash-reports/handling-error">Web</a>&nbsp;
 </p>
 
 ## Introduction
@@ -21,6 +22,9 @@ These non-fatal error reports will have all of the same
 contextual information as crash reports and will act as an extension to the crash reporting feature.
 
 Non-fatal errors are sent to you silently. Shake never asks your user to describe them.
+They're [limited](/react/crash-reports/overview#repeated-errors) so that an error
+reported in a loop doesn't flood your dashboard.
+Errors are reported only while [crash reporting is enabled](/react/crash-reports/enable).
 
 :::note
 

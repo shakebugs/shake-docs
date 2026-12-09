@@ -12,6 +12,7 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/overview">Android</a>&nbsp;
 <a href="/docs/flutter/crash-reports/overview">Flutter</a>&nbsp;
 <a href="/docs/react/crash-reports/overview">React Native</a>&nbsp;
+<a href="/docs/web/crash-reports/overview">Web</a>&nbsp;
 </p>
 
 
@@ -28,6 +29,26 @@ When this module is [enabled](/ios/crash-reports/enable) and your user opens you
   src={useBaseUrl('screens/crash-report-options@2x.png')}
 />
 </table>
+
+## What Shake reports
+
+Shake reports the crashes of your app: uncaught Objective-C and C++ exceptions, and crashes caused by signals
+and Mach exceptions, a bad memory access for example.
+Errors you handle yourself aren't reported automatically,
+see [how to report them](/ios/crash-reports/handling-error).
+
+## Repeated errors
+
+A crash closes your app, so the same crash is reported at most once each time your app runs.
+
+Errors you report with [`Shake.handleError`](/ios/crash-reports/handling-error) don't close your app,
+so the same error can be reported again and again, in a loop for example. To keep one bug from flooding your dashboard,
+Shake limits these reports:
+
+* **The same error within a second is reported once.** An error with the same domain, code and description, reported from the same place in your code
+within a second of its previous occurrence isn't reported again.
+An error that keeps repeating faster than that is reported only once.
+* **At most 10 errors are reported each time your app runs.** Errors skipped as repeats don't count.
 
 ## Shared configuration
 

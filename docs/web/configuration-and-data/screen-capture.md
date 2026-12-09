@@ -22,6 +22,8 @@ When Shake is invoked, it automatically captures screen of the app and adds scre
 
 Users can manually remove automatically taken screenshot before sending a ticket.
 
+When Shake [asks your user to describe a crash](/web/crash-reports/ask-for-description), it also takes a screenshot of the page at the moment of the crash. The setting below turns that screenshot off too.
+
 You can disable automatic screenshot using the following snippet:
 
 <Tabs

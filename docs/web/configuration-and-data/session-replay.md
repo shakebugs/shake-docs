@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 ## Automatic recording
 
-Session Replay allows you to automatically capture user interactions within your web app and attach them to feedback or bug reports. 
+Session Replay allows you to automatically capture user interactions within your web app and attach them to feedback, bug reports, [crash reports](/web/crash-reports/overview) and [app hangs](/web/crash-reports/app-hangs). 
 This feature provides valuable insights into user behavior, helping you reproduce issues and improve your app.
 
 Session replays are recorded automatically and require no additional setup.

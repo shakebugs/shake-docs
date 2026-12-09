@@ -12,6 +12,7 @@ You're viewing the React Native docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/overview">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/overview">Android</a>&nbsp;
 <a href="/docs/flutter/crash-reports/overview">Flutter</a>&nbsp;
+<a href="/docs/web/crash-reports/overview">Web</a>&nbsp;
 </p>
 
 ## Introduction
@@ -38,6 +39,20 @@ When this module is [enabled](/react/crash-reports/enable), you have two options
 Shake reports uncaught errors in your JavaScript code and crashes in the native code of your app.
 Unhandled promise rejections aren't reported automatically,
 see [how to report them](/react/crash-reports/handling-error#promise-rejections).
+
+## Repeated errors
+
+Your app keeps running after an error you report with [`Shake.handleError`](/react/crash-reports/handling-error),
+and in a development build after an uncaught JavaScript error, so the same error can happen again and again,
+in a loop for example. To keep one bug from flooding your dashboard, Shake limits these reports:
+
+* **The same error within a second is reported once.** An error of the same type, with the same message,
+thrown from the same place within a second of its previous occurrence isn't reported again.
+An error that keeps repeating faster than that is reported only once.
+* **At most 10 errors are reported each time your app runs.** Errors skipped as repeats don't count.
+
+An uncaught JavaScript error in a release build and a crash in native code close your app,
+so they happen at most once per run and aren't limited.
 
 ## Shared configuration
 
