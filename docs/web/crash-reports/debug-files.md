@@ -39,10 +39,11 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
-Open the tab that fits your app. Nuxt, Angular and Next.js have their own tabs.
-Any other app uses the tab of the tool that builds it, **Vite** or **webpack**, whichever your _package.json_ lists.
-The plugin works with any framework they build, for example React, Vue, Svelte, SvelteKit, Preact or Solid.
-Apps built with other tools upload with [the command](#other-build-tools).
+Open the tab of your framework or build tool:
+
+* **Nuxt, Angular, Next.js**: open the tab of your framework.
+* **Any other framework**, for example React, Vue, Svelte, SvelteKit, Preact or Solid: open **Vite** or **webpack**, whichever your _package.json_ lists.
+* **Other build tools**: see [Other build tools](#other-build-tools).
 
 In the examples, `1.2.0` stands for the version of your app. You pass the same version to Shake in step 3.
 
