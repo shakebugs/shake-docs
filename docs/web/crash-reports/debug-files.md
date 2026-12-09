@@ -37,9 +37,10 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
-Pick your build tool or framework. A React, Vue or Svelte app uses the tab of the tool that builds it:
-**Vite** if your _package.json_ has `vite` in its dependencies, **webpack** if it has `webpack`.
-A Create React App app can't take the plugin; see [Other build tools](#other-build-tools).
+Open the tab of your framework. For a React, Vue or Svelte app, open the tab of the tool that builds it:
+**Vite** or **webpack**, whichever your _package.json_ lists.
+
+In the examples, `1.2.0` stands for the version of your app. You pass the same version to Shake in step 3.
 
 <Tabs
 groupId="framework"
@@ -56,47 +57,51 @@ values={[
 
 <TabItem value="vite">
 
-For React, Vue, Svelte and other apps built with Vite. Add the plugin to _vite.config.js_, with the version of this build:
+Add the plugin to the `plugins` of _vite.config.js_, after the plugin of your framework:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react'; // or the plugin of Vue or Svelte
 // highlight-next-line
 import shakeSourceMaps from '@shakebugs/source-maps/vite';
 
 export default defineConfig({
     // highlight-next-line
-    plugins: [shakeSourceMaps({ appVersion: '1.2.0' })],
+    plugins: [react(), shakeSourceMaps({ appVersion: '1.2.0' })],
 });
 ```
 
-The plugin turns on hidden source maps itself: they are written next to your scripts, but your scripts don't reference them,
-so browsers never load them.
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
 </TabItem>
 
 <TabItem value="webpack">
 
-For React, Vue and other apps built with webpack. Add the plugin to _webpack.config.js_, with the version of this build:
+Add the plugin to the `plugins` of _webpack.config.js_:
 
 ```javascript title="webpack.config.js"
 // highlight-next-line
 const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
 
 module.exports = {
-    mode: 'production',
-    // highlight-next-line
-    plugins: [shakeSourceMaps({ appVersion: '1.2.0' })],
+    // ...the rest of your config
+    plugins: [
+        // ...your other plugins
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
 };
 ```
 
-The plugin turns on hidden source maps itself: they are written next to your scripts, but your scripts don't reference them,
-so browsers never load them.
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+
+Create React App doesn't let you change its webpack config. For it, use [the command](#other-build-tools) instead.
 
 </TabItem>
 
 <TabItem value="sveltekit">
 
-Add the plugin next to `sveltekit()` in _vite.config.ts_, with the version of this build:
+Add the plugin to the `plugins` of _vite.config.ts_, after `sveltekit()`:
 
 ```javascript title="vite.config.ts"
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -110,15 +115,14 @@ export default defineConfig({
 });
 ```
 
-The plugin turns on hidden source maps itself, and uploads the source maps of the scripts that run in the browser.
-Your server code doesn't run in the browser, so its source maps aren't uploaded.
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+It uploads the source maps of the scripts that run in the browser, not of your server code.
 
 </TabItem>
 
 <TabItem value="nuxt">
 
-Nuxt turns off the source maps of production builds, so turn on hidden client source maps, and add the plugin to `vite.plugins`,
-with the version of this build:
+Add two lines to _nuxt.config.ts_: one turns on the source maps of the browser scripts, the other adds the plugin.
 
 ```javascript title="nuxt.config.ts"
 // highlight-next-line
@@ -132,74 +136,67 @@ export default defineNuxtConfig({
 });
 ```
 
-Hidden source maps are written next to your scripts, but your scripts don't reference them, so browsers never load them.
-Without `sourcemap: { client: 'hidden' }` the build writes no source maps, and the plugin prints a message that says so.
+Nuxt needs the `sourcemap` line, because it turns off source maps in production builds, and the plugin doesn't change Nuxt's settings.
+`'hidden'` means browsers never load them.
 
 </TabItem>
 
 <TabItem value="angular">
 
-Angular doesn't take build plugins, so the package's `shake-source-maps` command uploads the source maps after the build.
+Angular doesn't take build plugins, so you run the upload command of the package after `ng build`. Make two changes.
 
-Turn on hidden source maps in the production configuration of _angular.json_. They are written next to your scripts,
-but your scripts don't reference them, so browsers never load them.
+First, turn on source maps in _angular.json_, in the production configuration of your project
+(`projects` → your project → `architect` → `build` → `configurations` → `production`). `hidden` means browsers never load them.
 
 ```json title="angular.json"
-"configurations": {
-  "production": {
-    // highlight-next-line
-    "sourceMap": { "scripts": true, "styles": false, "hidden": true }
-  }
+"production": {
+  // highlight-next-line
+  "sourceMap": { "scripts": true, "styles": false, "hidden": true }
 }
 ```
 
-Then add a `postbuild` script to _package.json_, with the version of this build. npm runs it after every `npm run build`:
+Then add the upload to the `build` script in _package.json_, after `ng build`:
 
 ```json title="package.json"
 "scripts": {
-  "build": "ng build",
   // highlight-next-line
-  "postbuild": "shake-source-maps upload dist/<project-name>/browser --app-version 1.2.0 --delete-after-upload"
+  "build": "ng build && shake-source-maps upload dist/<project-name>/browser --app-version 1.2.0 --delete-after-upload"
 }
 ```
 
+Replace `<project-name>` with the name of your project: `ng build` writes the scripts for the browser to that folder.
 `--delete-after-upload` deletes the source maps after the upload, so you don't deploy them.
 
 </TabItem>
 
 <TabItem value="nextjs">
 
-Next.js doesn't take the plugin, so the package's `shake-source-maps` command uploads the source maps after the build.
+Next.js doesn't take the plugin, so you run the upload command of the package after `next build`. Make two changes.
 
-Turn on browser source maps in _next.config.js_:
+First, turn on the source maps of the browser scripts in _next.config.ts_:
 
-```javascript title="next.config.js"
-module.exports = {
+```javascript title="next.config.ts"
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
     // highlight-next-line
     productionBrowserSourceMaps: true,
 };
+
+export default nextConfig;
 ```
 
-Then build with webpack, and add a `postbuild` script to _package.json_, with the version of this build. npm runs it after every `npm run build`:
+Then change the `build` script in _package.json_: build with webpack, and add the upload after it:
 
 ```json title="package.json"
 "scripts": {
-  // highlight-start
-  "build": "next build --webpack",
-  "postbuild": "shake-source-maps upload .next/static --app-version 1.2.0 --delete-after-upload"
-  // highlight-end
+  // highlight-next-line
+  "build": "next build --webpack && shake-source-maps upload .next/static --app-version 1.2.0 --delete-after-upload"
 }
 ```
 
-Next.js has no hidden source maps: your scripts reference their source maps, so browsers can load them.
-`--delete-after-upload` deletes them after the upload, so you don't deploy them.
-
-:::note
-
-Builds with Turbopack, the default of `next build` since Next.js 16, aren't supported yet. Turbopack names a source map differently from its script,
-so Shake can't match the two. Build with `next build --webpack` until then.
-
-:::
+* `--webpack`: Shake can't read the source maps of Turbopack yet, which `next build` uses by default since Next.js 16.
+* `--delete-after-upload` deletes the source maps after the upload. Next.js has no hidden source maps, so without it browsers could load them from your site.
 
 </TabItem>
 
@@ -250,7 +247,7 @@ with their version.
 
 If something goes wrong, the build prints a message starting with `SHAKE_SCRIPT` that says what to fix.
 With the plugin, the build goes on; set `failBuildOnError: true` to fail it instead.
-With the command in `postbuild`, `npm run build` fails.
+With the command in your `build` script, the build fails.
 
 ## Other build tools
 
@@ -265,7 +262,7 @@ but your scripts don't reference them, so browsers never load them.
 | esbuild | `sourcemap: 'external'` |
 | Create React App | on by default (`GENERATE_SOURCEMAP`) |
 
-Then upload the source maps of the output folder of your build, for example in a `postbuild` script or a CI step:
+Then upload the source maps of the output folder of your build, for example at the end of your `build` script or in a CI step:
 
 ```bash title="Terminal"
 // highlight-next-line
