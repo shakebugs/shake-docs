@@ -28,7 +28,7 @@ Shake now reports crashes in your JavaScript code. Uncaught errors are sent to t
 
 Upload your debug files to see readable stack traces. The `shake-upload-symbols` command uploads source maps, mapping and dSYM files, and the Expo config plugin does it on every build. Learn more in [Debug files](/react/crash-reports/debug-files).
 
-Shake also reports freezes of your app as ANRs on Android and app hangs on iOS. When the main thread or the JavaScript thread stops responding for longer than the threshold, a report is sent to the **Crashes** tab. Detection is on by default, and you can change it with `setAnrDetectionEnabled` and `setAnrThresholdMs`. Learn more in [ANRs and app hangs](/react/crash-reports/anrs-and-app-hangs).
+Shake also reports app hangs, moments when your app freezes. When the main thread or the JavaScript thread stops responding for longer than the threshold, a report is sent to the **Crashes** tab. Detection is on by default, and you can change it with `setAnrDetectionEnabled` and `setAnrThresholdMs`. Learn more in [App hangs](/react/crash-reports/app-hangs).
 
 ## 18.0.1
 <span class="tag-button">November 2, 2026</span>&nbsp;&nbsp;

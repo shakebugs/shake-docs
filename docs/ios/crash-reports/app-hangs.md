@@ -10,8 +10,8 @@ import TabItem from '@theme/TabItem';
 <p class="p2 mt-40">
 You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/anrs/">Android</a>&nbsp;
-<a href="/docs/react/crash-reports/anrs-and-app-hangs/">React Native</a>&nbsp;
-<a href="/docs/flutter/crash-reports/anrs-and-app-hangs/">Flutter</a>&nbsp;
+<a href="/docs/react/crash-reports/app-hangs/">React Native</a>&nbsp;
+<a href="/docs/flutter/crash-reports/app-hangs/">Flutter</a>&nbsp;
 </p>
 
 ## Introduction

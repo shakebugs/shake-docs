@@ -1,17 +1,17 @@
 ---
-id: anrs-and-app-hangs
-title: ANRs and app hangs
+id: app-hangs
+title: App hangs
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
->Shake also detects moments when your app freezes and stops responding to input. Android calls them ANRs, iOS calls them app hangs.
+>Shake also detects app hangs — moments when your app freezes and stops responding to input.
 
 <p class="p2 mt-40">
 You're viewing the React Native docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/app-hangs/">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/anrs/">Android</a>&nbsp;
-<a href="/docs/flutter/crash-reports/anrs-and-app-hangs/">Flutter</a>&nbsp;
+<a href="/docs/flutter/crash-reports/app-hangs/">Flutter</a>&nbsp;
 </p>
 
 ## Introduction

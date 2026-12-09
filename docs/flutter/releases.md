@@ -27,7 +27,7 @@ Shake now reports crashes in your Dart code. Uncaught errors are sent to the **C
 
 Upload your debug files to see readable stack traces. The `dart run shake_flutter:upload_symbols` command uploads Dart symbols, mapping and dSYM files. Learn more in [Debug files](/flutter/crash-reports/debug-files).
 
-Shake also reports freezes of your app as ANRs on Android and app hangs on iOS. When the main thread stops responding for longer than the threshold, a report is sent to the **Crashes** tab. From Flutter 3.29, this includes freezes in your Dart code. Detection is on by default, and you can change it with `setAnrDetectionEnabled` and `setAnrThresholdMs`. Learn more in [ANRs and app hangs](/flutter/crash-reports/anrs-and-app-hangs).
+Shake also reports app hangs, moments when your app freezes. When the main thread stops responding for longer than the threshold, a report is sent to the **Crashes** tab. From Flutter 3.29, this includes freezes in your Dart code. Detection is on by default, and you can change it with `setAnrDetectionEnabled` and `setAnrThresholdMs`. Learn more in [App hangs](/flutter/crash-reports/app-hangs).
 
 ## 18.0.0
 <span class="tag-button">October 1, 2026</span>&nbsp;&nbsp;

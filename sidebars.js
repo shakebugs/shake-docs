@@ -258,7 +258,7 @@ module.exports = {
             'flutter/crash-reports/test-it-out',
             'flutter/crash-reports/ask-for-description',
             'flutter/crash-reports/handling-error',
-            'flutter/crash-reports/anrs-and-app-hangs'
+            'flutter/crash-reports/app-hangs'
           ]
         },
         {
@@ -356,7 +356,7 @@ module.exports = {
             'react/crash-reports/test-it-out',
             'react/crash-reports/ask-for-description',
             'react/crash-reports/handling-error',
-            'react/crash-reports/anrs-and-app-hangs'
+            'react/crash-reports/app-hangs'
           ]
         },
         {
