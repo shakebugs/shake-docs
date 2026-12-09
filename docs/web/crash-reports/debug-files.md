@@ -37,16 +37,16 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
-Pick your framework or build tool:
+Pick your build tool or framework:
 
 <Tabs
 groupId="framework"
 defaultValue="vite"
 values={[
 { label: 'Vite', value: 'vite'},
+{ label: 'webpack', value: 'webpack'},
 { label: 'SvelteKit', value: 'sveltekit'},
 { label: 'Nuxt', value: 'nuxt'},
-{ label: 'webpack', value: 'webpack'},
 { label: 'Angular', value: 'angular'},
 { label: 'Next.js', value: 'nextjs'},
 ]
@@ -65,6 +65,26 @@ export default defineConfig({
     // highlight-next-line
     plugins: [shakeSourceMaps({ appVersion: '1.2.0' })],
 });
+```
+
+The plugin turns on hidden source maps itself: they are written next to your scripts, but your scripts don't reference them,
+so browsers never load them.
+
+</TabItem>
+
+<TabItem value="webpack">
+
+Add the plugin to _webpack.config.js_, with the version of this build:
+
+```javascript title="webpack.config.js"
+// highlight-next-line
+const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
+
+module.exports = {
+    mode: 'production',
+    // highlight-next-line
+    plugins: [shakeSourceMaps({ appVersion: '1.2.0' })],
+};
 ```
 
 The plugin turns on hidden source maps itself: they are written next to your scripts, but your scripts don't reference them,
@@ -112,26 +132,6 @@ export default defineNuxtConfig({
 
 Hidden source maps are written next to your scripts, but your scripts don't reference them, so browsers never load them.
 Without `sourcemap: { client: 'hidden' }` the build writes no source maps, and the plugin prints a message that says so.
-
-</TabItem>
-
-<TabItem value="webpack">
-
-Add the plugin to _webpack.config.js_, with the version of this build:
-
-```javascript title="webpack.config.js"
-// highlight-next-line
-const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
-
-module.exports = {
-    mode: 'production',
-    // highlight-next-line
-    plugins: [shakeSourceMaps({ appVersion: '1.2.0' })],
-};
-```
-
-The plugin turns on hidden source maps itself: they are written next to your scripts, but your scripts don't reference them,
-so browsers never load them.
 
 </TabItem>
 
