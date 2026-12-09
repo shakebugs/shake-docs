@@ -39,6 +39,13 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
+The package has two ways to upload:
+
+* **A plugin for Vite and one for webpack.** You add it to your build config, and it uploads the source maps at the end of each production build.
+* **The `shake-source-maps` command**, for builds that don't take these plugins, such as Angular and Next.js. You run it after the build.
+
+Each tab below shows which one your framework uses, and how to set it up.
+
 In the examples, `1.2.0` stands for the version of your app. You pass the same version to Shake in step 3.
 The examples have no api key: the upload reads it from the environment when you build, in step 4.
 
