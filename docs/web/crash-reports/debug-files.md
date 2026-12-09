@@ -16,11 +16,13 @@ You're viewing the Web docs. Other platforms → &nbsp;
 <a href="/docs/react/crash-reports/debug-files">React Native</a>&nbsp;
 </p>
 
-A production build minifies your code, so the stack traces of your crash reports show short names and positions in one long line.
-The **source maps** of that build map them back to your original code. Upload them to Shake, and your crash reports show readable stack traces.
-Shake calls them the debug files of your app.
+A production build minifies your code: it shortens the names of your functions and puts your code on a few long lines.
+So the stack traces of your crash reports point to names like `t` at positions like `main-BVjxUgqy.js:1:48213`.
 
-Shake picks the source map of each line of a stack trace by the file name of the script and the app version you pass to
+The **source maps** of that build map these back to your original files, functions and lines.
+Upload them to Shake, and your crash reports show readable stack traces. Shake calls them the debug files of your app.
+
+Shake picks a source map by the file name of the script and by the app version you pass to
 [`Shake.start`](/web/install/npm#setting-your-app-version). So upload the source maps of every release you publish, with the version of that release.
 
 ## Upload source maps with every build
@@ -143,12 +145,11 @@ Then add the upload to the `build` script in _package.json_, after `ng build`:
 ```json title="package.json"
 "scripts": {
   // highlight-next-line
-  "build": "ng build && shake-source-maps upload dist/<project-name>/browser --app-version 1.2.0 --delete-after-upload"
+  "build": "ng build && shake-source-maps upload dist/<project-name>/browser --app-version 1.2.0"
 }
 ```
 
 Replace `<project-name>` with the name of your project: `ng build` writes the scripts for the browser to that folder.
-`--delete-after-upload` deletes the source maps after the upload, so you don't deploy them.
 
 </TabItem>
 
@@ -178,8 +179,8 @@ Then change the `build` script in _package.json_: build with webpack, and add th
 }
 ```
 
-* `--webpack`: Shake can't read the source maps of Turbopack yet, which `next build` uses by default since Next.js 16.
-* `--delete-after-upload` deletes the source maps after the upload. Next.js has no hidden source maps, so without it browsers could load them from your site.
+* `--webpack` builds with webpack instead of Turbopack, which `next build` uses by default since Next.js 16. Shake can't read the source maps of Turbopack yet.
+* `--delete-after-upload` deletes the source maps after the upload. Next.js has no hidden source maps: your scripts point to them, so without it browsers would load them from your site.
 
 </TabItem>
 
@@ -211,8 +212,6 @@ Without it, the build uploads nothing and says so, which is fine for local build
 :::note
 
 Don't commit your api key to git. Pass it as an environment variable of the build, as in the example above, and in your CI store it as a secret.
-You can create a separate api key for uploads in [your app settings](https://app.shakebugs.com/administration/apps),
-so the key in your pages never uploads anything, and you can revoke the upload key without changing your app.
 
 :::
 
@@ -245,7 +244,8 @@ but your scripts don't reference them, so browsers never load them.
 | esbuild | `sourcemap: 'external'` |
 | Create React App | on by default (`GENERATE_SOURCEMAP`) |
 
-Then upload the source maps of the output folder of your build, for example at the end of your `build` script or in a CI step:
+Then upload the source maps of the output folder of your build, for example at the end of your `build` script or in a CI step.
+The example uses _dist_; Create React App writes to _build_.
 
 ```bash title="Terminal"
 // highlight-next-line
@@ -261,10 +261,10 @@ You can also upload source maps yourself, without the package:
 
 1. Find the source maps in the output folder of your build and zip them together. You can also zip the whole output folder:
    Shake takes only the source maps of your scripts from it.
-1. Visit [Workspace administration → Apps](https://app.shakebugs.com/administration)
-1. Click your app name to expand it
-1. Select **Crashes** menu and click **Choose a file** button
-1. Drag and drop your zip file there, and enter the version of the build, the one you pass to `Shake.start`
+1. Open [Workspace administration → Apps](https://app.shakebugs.com/administration).
+1. Click the name of your app to expand it.
+1. Open the **Crashes** menu and click **Choose a file**.
+1. Drop your zip file there, and enter the version of the build: the one you pass to `Shake.start`.
 
 ## Reference
 
@@ -309,5 +309,5 @@ Run `npx @shakebugs/source-maps --help` to see all options.
 * **Keep the hashes in your script file names.** Shake picks a source map by the file name of the script, for example _index-BVjxUgqy.js_.
   Vite, webpack, Angular and Next.js add a hash of the content to these names by default, so every build has its own names.
   If two scripts in one version have the same file name, Shake can't tell them apart and uses the last one uploaded.
-* **Don't deploy your source maps** if you don't want your original code to be public. Hidden source maps aren't loaded by browsers,
-  but anyone can still download them by their address. Delete them after the upload with `deleteAfterUpload: true` or `--delete-after-upload`.
+* **Hidden source maps are still on your site.** Browsers don't load them, but anyone who knows their address can download them,
+  and see your original code. If you don't want that, delete them after the upload with `deleteAfterUpload: true` or `--delete-after-upload`.
