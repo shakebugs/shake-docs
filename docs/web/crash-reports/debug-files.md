@@ -40,6 +40,7 @@ npm install --save-dev @shakebugs/source-maps
 ### 2. Add it to your build
 
 In the examples, `1.2.0` stands for the version of your app. You pass the same version to Shake in step 3.
+The examples have no api key: the upload reads it from the environment when you build, in step 4.
 
 <Tabs
 groupId="framework"
