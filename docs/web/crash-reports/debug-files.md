@@ -137,7 +137,7 @@ Then change the `build` script in _package.json_: build with webpack, and add th
 
 <TabItem value="vue">
 
-**If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `vue()`:
+Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `vue()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -156,7 +156,7 @@ export default defineConfig({
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
-**Otherwise**, for example with Vue CLI, see the **Other** tab.
+If your project has no _vite.config_ file, for example with Vue CLI, see the **Other** tab.
 
 </TabItem>
 
@@ -186,7 +186,7 @@ If your _nuxt.config.ts_ sets `builder: 'webpack'`, see the **Other** tab.
 
 <TabItem value="svelte">
 
-**If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `svelte()`:
+Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `svelte()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -205,7 +205,7 @@ export default defineConfig({
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
-**Otherwise**, see the **Other** tab.
+If your project has no _vite.config_ file, see the **Other** tab.
 
 </TabItem>
 
