@@ -66,7 +66,7 @@ values={[
 
 <TabItem value="react">
 
-For React apps built with Vite. Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `react()`:
+**If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `react()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -83,15 +83,30 @@ export default defineConfig({
 });
 ```
 
-You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+**If it has a _webpack.config.js_ file**, add the webpack plugin to its `plugins`:
 
-Built with Create React App or your own webpack config? See the **Other** tab.
+```javascript title="webpack.config.js"
+// highlight-next-line
+const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
+
+module.exports = {
+    plugins: [
+        // ...your other plugins
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
+};
+```
+
+You don't need to turn on source maps: both plugins do it, in a way that browsers never load them.
+
+**Otherwise**, for example with Create React App, see the **Other** tab.
 
 </TabItem>
 
 <TabItem value="vue">
 
-For Vue apps built with Vite. Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `vue()`:
+**If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `vue()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -108,15 +123,30 @@ export default defineConfig({
 });
 ```
 
-You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+**If it has a _webpack.config.js_ file**, add the webpack plugin to its `plugins`:
 
-Built with Vue CLI? See the **Other** tab.
+```javascript title="webpack.config.js"
+// highlight-next-line
+const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
+
+module.exports = {
+    plugins: [
+        // ...your other plugins
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
+};
+```
+
+You don't need to turn on source maps: both plugins do it, in a way that browsers never load them.
+
+**Otherwise**, for example with Vue CLI, see the **Other** tab.
 
 </TabItem>
 
 <TabItem value="svelte">
 
-For Svelte apps built with Vite. Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `svelte()`:
+**If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `svelte()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -134,6 +164,8 @@ export default defineConfig({
 ```
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+
+**Otherwise**, see the **Other** tab.
 
 </TabItem>
 
