@@ -39,12 +39,6 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
-Open the tab of your framework or build tool:
-
-* **Nuxt, Angular, Next.js**: open the tab of your framework.
-* **Any other framework**, for example React, Vue, Svelte, SvelteKit, Preact or Solid: open **Vite** or **webpack**, whichever your _package.json_ lists.
-* **Other build tools**: see [Other build tools](#other-build-tools).
-
 In the examples, `1.2.0` stands for the version of your app. You pass the same version to Shake in step 3.
 
 <Tabs
@@ -61,6 +55,7 @@ values={[
 
 <TabItem value="vite">
 
+For any app built with Vite, for example with React, Vue, Svelte, SvelteKit, Preact or Solid.
 Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after the plugin of your framework:
 
 ```javascript title="vite.config.js"
@@ -85,7 +80,7 @@ In a SvelteKit app it uploads the source maps of the scripts that run in the bro
 
 <TabItem value="webpack">
 
-Add the plugin to the `plugins` of _webpack.config.js_:
+For any app built with webpack. Add the plugin to the `plugins` of _webpack.config.js_:
 
 ```javascript title="webpack.config.js"
 // highlight-next-line
@@ -186,6 +181,8 @@ Then change the `build` script in _package.json_: build with webpack, and add th
 </TabItem>
 
 </Tabs>
+
+Is your app built with another tool? Upload with [the command](#other-build-tools) instead.
 
 ### 3. Start Shake with the same version
 
