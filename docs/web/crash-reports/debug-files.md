@@ -45,7 +45,7 @@ it writes the maps next to your scripts, but your scripts don't reference them, 
 | Next.js | `productionBrowserSourceMaps: true` in _next.config.js_, and build with `next build --webpack` ([why](#nextjs)) |
 | Angular | `"sourceMap": { "scripts": true, "hidden": true }` in _angular.json_ |
 
-See [Frameworks](#frameworks) for the setup of each framework.
+See [Upload the debug files](#upload-the-debug-files) for the setup of each framework.
 
 The source maps are written to the output folder of your build, next to the scripts they belong to,
 for example _dist/assets/index-BVjxUgqy.js.map_. If you use the [Vite or webpack plugin](#during-the-build-recommended),
@@ -61,6 +61,18 @@ You can upload the debug files in several ways. Use the one that fits how you bu
 * [Manually on the dashboard](#manually-on-the-dashboard): you upload debug files yourself on the dashboard.
 * [During the build](#during-the-build-recommended) (recommended): your Vite or webpack builds upload the debug files themselves, whenever they create them.
 * [With the command](#with-the-command): you upload files from a terminal or a CI step, for example with other build tools or to repeat an upload that failed.
+
+To upload with every build, use the way that fits your framework. Some frameworks need an extra step,
+described under the way they use:
+
+| Framework | Upload with |
+| --- | --- |
+| React, Vue, Svelte (Vite) | [The Vite plugin](#during-the-build-recommended), no extra step |
+| Other webpack builds | [The webpack plugin](#during-the-build-recommended), no extra step |
+| SvelteKit | The Vite plugin, [added next to SvelteKit's](#sveltekit) |
+| Nuxt | The Vite plugin, and [turn on client source maps](#nuxt) |
+| Angular | [The command](#with-the-command), [after `ng build`](#angular) |
+| Next.js | [The command](#with-the-command), [after `next build --webpack`](#nextjs) |
 
 ### Manually on the dashboard
 
@@ -179,6 +191,43 @@ Set `failBuildOnError: true` if you want it to fail the build instead.
 | `origin` | If your app has verified domains, one of them, for example `https://app.example.com`. Default: the `SHAKE_ORIGIN` environment variable |
 | `enabled` | `false` turns the upload off, for example for local builds. Default `true` |
 
+#### SvelteKit
+
+Set up the Vite plugin as described above, and add it next to `sveltekit()` in _vite.config.ts_. It uploads the source maps of the scripts that run in the browser.
+Your server code doesn't run in the browser, so its source maps aren't uploaded.
+
+```javascript title="vite.config.ts"
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineConfig({
+    // highlight-next-line
+    plugins: [sveltekit(), shakeSourceMaps({ appVersion: '1.2.0' })],
+});
+```
+
+#### Nuxt
+
+Set up the Vite plugin as described above, with one extra step: Nuxt turns off the source maps of production builds,
+and the plugin doesn't override your Nuxt config. Turn on hidden client source maps, and add the plugin to `vite.plugins`:
+
+```javascript title="nuxt.config.ts"
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineNuxtConfig({
+    // highlight-start
+    sourcemap: { client: 'hidden' },
+    vite: { plugins: [shakeSourceMaps({ appVersion: '1.2.0' })] },
+    // highlight-end
+});
+```
+
+Only the source maps of the client build are uploaded. Without `sourcemap: { client: 'hidden' }` the build writes no source maps,
+and the plugin prints a message that says so.
+
 ### With the command
 
 Use the command with other build tools, or when you want to upload files yourself, for example to repeat an upload that failed
@@ -213,58 +262,11 @@ If something goes wrong, the output starts with `SHAKE_SCRIPT` as well, and says
 
 Run `npx @shakebugs/source-maps --help` to see all options.
 
-## Frameworks
+#### Angular
 
-| Framework | Upload with |
-| --- | --- |
-| React, Vue, Svelte (Vite) | [The Vite plugin](#during-the-build-recommended), no other setup |
-| [SvelteKit](#sveltekit) | The Vite plugin |
-| [Nuxt](#nuxt) | The Vite plugin, and turn on client source maps |
-| [Angular](#angular) | [The command](#with-the-command), after `ng build` |
-| [Next.js](#nextjs) | [The command](#with-the-command), after `next build --webpack` |
+Angular doesn't take Vite or webpack plugins, so run the command described above after each build.
 
-### SvelteKit
-
-Add the plugin next to `sveltekit()` in _vite.config.ts_. It uploads the source maps of the scripts that run in the browser.
-Your server code doesn't run in the browser, so its source maps aren't uploaded.
-
-```javascript title="vite.config.ts"
-import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
-// highlight-next-line
-import shakeSourceMaps from '@shakebugs/source-maps/vite';
-
-export default defineConfig({
-    // highlight-next-line
-    plugins: [sveltekit(), shakeSourceMaps({ appVersion: '1.2.0' })],
-});
-```
-
-### Nuxt
-
-Nuxt turns off the source maps of production builds, and the plugin doesn't override your Nuxt config.
-Turn on hidden client source maps, and add the plugin to `vite.plugins`:
-
-```javascript title="nuxt.config.ts"
-// highlight-next-line
-import shakeSourceMaps from '@shakebugs/source-maps/vite';
-
-export default defineNuxtConfig({
-    // highlight-start
-    sourcemap: { client: 'hidden' },
-    vite: { plugins: [shakeSourceMaps({ appVersion: '1.2.0' })] },
-    // highlight-end
-});
-```
-
-Only the source maps of the client build are uploaded. Without `sourcemap: { client: 'hidden' }` the build writes no source maps,
-and the plugin prints a message that says so.
-
-### Angular
-
-Angular doesn't take Vite or webpack plugins, so use the command after the build.
-
-Turn on hidden source maps in the production configuration of _angular.json_:
+First turn on hidden source maps in the production configuration of _angular.json_:
 
 ```json title="angular.json"
 "configurations": {
@@ -282,11 +284,11 @@ ng build
 SHAKE_API_KEY=<app-api-key> npx @shakebugs/source-maps upload dist/<project-name>/browser --app-version 1.2.0 --delete-after-upload
 ```
 
-### Next.js
+#### Next.js
 
-Next.js doesn't take the plugin, so use the command after the build.
+Next.js doesn't take the plugin, so run the command described above after each build.
 
-Turn on browser source maps in _next.config.js_:
+First turn on browser source maps in _next.config.js_:
 
 ```javascript title="next.config.js"
 module.exports = {
