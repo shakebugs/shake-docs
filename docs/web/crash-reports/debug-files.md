@@ -205,8 +205,6 @@ export default defineConfig({
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
-If your project has no _vite.config_ file, see the **Other** tab.
-
 </TabItem>
 
 <TabItem value="sveltekit">
