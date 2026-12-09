@@ -154,22 +154,7 @@ export default defineConfig({
 });
 ```
 
-**If it has a _webpack.config.js_ file**, add the webpack plugin to its `plugins`:
-
-```javascript title="webpack.config.js"
-// highlight-next-line
-const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
-
-module.exports = {
-    plugins: [
-        // ...your other plugins
-        // highlight-next-line
-        shakeSourceMaps({ appVersion: '1.2.0' }),
-    ],
-};
-```
-
-You don't need to turn on source maps: both plugins do it, in a way that browsers never load them.
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
 **Otherwise**, for example with Vue CLI, see the **Other** tab.
 
