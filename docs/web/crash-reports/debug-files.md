@@ -37,8 +37,10 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
-Open the tab of your framework. For a React, Vue or Svelte app, open the tab of the tool that builds it:
-**Vite** or **webpack**, whichever your _package.json_ lists.
+Open the tab that fits your app. Nuxt, Angular and Next.js have their own tabs.
+Any other app uses the tab of the tool that builds it, **Vite** or **webpack**, whichever your _package.json_ lists.
+The plugin works with any framework they build, for example React, Vue, Svelte, SvelteKit, Preact or Solid.
+Apps built with other tools upload with [the command](#other-build-tools).
 
 In the examples, `1.2.0` stands for the version of your app. You pass the same version to Shake in step 3.
 
@@ -60,7 +62,7 @@ Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react'; // or the plugin of Vue, Svelte or SvelteKit
+import react from '@vitejs/plugin-react'; // or the plugin of your framework
 // highlight-next-line
 import shakeSourceMaps from '@shakebugs/source-maps/vite';
 
@@ -87,9 +89,7 @@ Add the plugin to the `plugins` of _webpack.config.js_:
 const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
 
 module.exports = {
-    // ...the rest of your config
     plugins: [
-        // ...your other plugins
         // highlight-next-line
         shakeSourceMaps({ appVersion: '1.2.0' }),
     ],
