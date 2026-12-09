@@ -65,8 +65,11 @@ import react from '@vitejs/plugin-react'; // or the plugin of Vue, Svelte or Sve
 import shakeSourceMaps from '@shakebugs/source-maps/vite';
 
 export default defineConfig({
-    // highlight-next-line
-    plugins: [react(), shakeSourceMaps({ appVersion: '1.2.0' })],
+    plugins: [
+        react(),
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
 });
 ```
 
