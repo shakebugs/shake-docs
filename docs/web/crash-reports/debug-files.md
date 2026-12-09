@@ -43,24 +43,26 @@ In the examples, `1.2.0` stands for the version of your app. You pass the same v
 
 <Tabs
 groupId="framework"
-defaultValue="vite"
+defaultValue="react"
 values={[
-{ label: 'Vite (React, Vue, Svelte, SvelteKit)', value: 'vite'},
-{ label: 'webpack', value: 'webpack'},
+{ label: 'React', value: 'react'},
+{ label: 'Vue', value: 'vue'},
+{ label: 'Svelte', value: 'svelte'},
+{ label: 'SvelteKit', value: 'sveltekit'},
 { label: 'Nuxt', value: 'nuxt'},
 { label: 'Angular', value: 'angular'},
 { label: 'Next.js', value: 'nextjs'},
+{ label: 'Other', value: 'other'},
 ]
 }>
 
-<TabItem value="vite">
+<TabItem value="react">
 
-For any app built with Vite, for example with React, Vue, Svelte, SvelteKit, Preact or Solid.
-Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after the plugin of your framework:
+For React apps built with Vite. Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `react()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react'; // or the plugin of your framework
+import react from '@vitejs/plugin-react';
 // highlight-next-line
 import shakeSourceMaps from '@shakebugs/source-maps/vite';
 
@@ -74,35 +76,86 @@ export default defineConfig({
 ```
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
-In a SvelteKit app it uploads the source maps of the scripts that run in the browser, not of your server code.
+
+Built with Create React App or your own webpack config? See the **Other** tab.
 
 </TabItem>
 
-<TabItem value="webpack">
+<TabItem value="vue">
 
-For any app built with webpack. Add the plugin to the `plugins` of _webpack.config.js_:
+For Vue apps built with Vite. Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `vue()`:
 
-```javascript title="webpack.config.js"
+```javascript title="vite.config.js"
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
 // highlight-next-line
-const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
 
-module.exports = {
+export default defineConfig({
     plugins: [
+        vue(),
         // highlight-next-line
         shakeSourceMaps({ appVersion: '1.2.0' }),
     ],
-};
+});
 ```
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
-Create React App doesn't let you change its webpack config. For it, use [the command](#other-build-tools) instead.
+Built with Vue CLI? See the **Other** tab.
+
+</TabItem>
+
+<TabItem value="svelte">
+
+For Svelte apps built with Vite. Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `svelte()`:
+
+```javascript title="vite.config.js"
+import { defineConfig } from 'vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineConfig({
+    plugins: [
+        svelte(),
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
+});
+```
+
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+
+</TabItem>
+
+<TabItem value="sveltekit">
+
+Add the plugin to the `plugins` of _vite.config.ts_, after `sveltekit()`:
+
+```javascript title="vite.config.ts"
+import { defineConfig } from 'vite';
+import { sveltekit } from '@sveltejs/kit/vite';
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineConfig({
+    plugins: [
+        sveltekit(),
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
+});
+```
+
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+It uploads the source maps of the scripts that run in the browser, not of your server code.
 
 </TabItem>
 
 <TabItem value="nuxt">
 
-Nuxt builds with Vite, but it has no _vite.config_: you set up Vite in _nuxt.config.ts_.
+For Nuxt 3 and later. Nuxt builds with Vite, but it has no _vite.config_: you set up Vite in _nuxt.config.ts_.
 Add two lines there: one turns on the source maps of the browser scripts, the other adds the plugin.
 
 ```javascript title="nuxt.config.ts"
@@ -124,7 +177,7 @@ Nuxt needs the `sourcemap` line, because it turns off source maps in production 
 
 <TabItem value="angular">
 
-Angular doesn't take build plugins, so you run the upload command of the package after `ng build`. Make two changes.
+For Angular 17 and later. Angular doesn't take build plugins, so you run the upload command of the package after `ng build`. Make two changes.
 
 First, turn on source maps in _angular.json_, in the production configuration of your project
 (`projects` → your project → `architect` → `build` → `configurations` → `production`). `hidden` means browsers never load them.
@@ -151,7 +204,7 @@ Replace `<project-name>` with the name of your project: `ng build` writes the sc
 
 <TabItem value="nextjs">
 
-Next.js doesn't take the plugin, so you run the upload command of the package after `next build`. Make two changes.
+For Next.js 16 and later. Next.js doesn't take the plugin, so you run the upload command of the package after `next build`. Make two changes.
 
 First, turn on the source maps of the browser scripts in _next.config.ts_:
 
@@ -180,9 +233,62 @@ Then change the `build` script in _package.json_: build with webpack, and add th
 
 </TabItem>
 
-</Tabs>
+<TabItem value="other">
 
-Is your app built with another tool? Upload with [the command](#other-build-tools) instead.
+**Another app built with Vite or webpack**, for example with Preact, Solid or your own webpack config: add the plugin to the `plugins` of your config.
+
+```javascript title="vite.config.js"
+import { defineConfig } from 'vite';
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineConfig({
+    plugins: [
+        // ...your other plugins
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
+});
+```
+
+```javascript title="webpack.config.js"
+// highlight-next-line
+const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
+
+module.exports = {
+    plugins: [
+        // ...your other plugins
+        // highlight-next-line
+        shakeSourceMaps({ appVersion: '1.2.0' }),
+    ],
+};
+```
+
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+
+**Any other build**: turn on source maps in your build tool, and add the upload to the end of the `build` script in _package.json_:
+
+```json title="package.json"
+"scripts": {
+  // highlight-next-line
+  "build": "<your build command> && shake-source-maps upload <output-folder> --app-version 1.2.0 --delete-after-upload"
+}
+```
+
+| Build | Source maps | Output folder |
+| --- | --- | --- |
+| Create React App | On by default | _build_ |
+| Vue CLI | On by default | _dist_ |
+| Rollup | `output: { sourcemap: 'hidden' }` | your `output.dir` |
+| esbuild | `sourcemap: 'external'` | your `outdir` |
+
+The command uploads every source map in the folder, so the folder should hold only the files of this build.
+`--delete-after-upload` deletes the source maps after the upload. Create React App and Vue CLI scripts point to their source maps,
+so without it browsers would load them from your site.
+
+</TabItem>
+
+</Tabs>
 
 ### 3. Start Shake with the same version
 
@@ -229,30 +335,6 @@ If something goes wrong, the build prints a message starting with `SHAKE_SCRIPT`
 With the plugin, the build goes on; set `failBuildOnError: true` to fail it instead.
 With the command in your `build` script, the build fails.
 
-## Other build tools
-
-With other build tools, turn on source maps yourself and upload them with the command after the build.
-
-Use the **hidden** setting where your tool has one: the source maps are written next to your scripts,
-but your scripts don't reference them, so browsers never load them.
-
-| Build tool | Setting |
-| --- | --- |
-| Rollup | `output: { sourcemap: 'hidden' }` |
-| esbuild | `sourcemap: 'external'` |
-| Create React App | on by default (`GENERATE_SOURCEMAP`) |
-
-Then upload the source maps of the output folder of your build, for example at the end of your `build` script or in a CI step.
-The example uses _dist_; Create React App writes to _build_.
-
-```bash title="Terminal"
-// highlight-next-line
-SHAKE_API_KEY=<app-api-key> npx @shakebugs/source-maps upload dist --app-version 1.2.0 --delete-after-upload
-```
-
-The command uploads every source map in the folder you give it, so empty the folder before each build.
-You can also use it to repeat an upload that failed, or to upload the source maps of an earlier build that you kept.
-
 ## Upload on the dashboard
 
 You can also upload source maps yourself, without the package:
@@ -288,6 +370,13 @@ What the plugin uploads:
 ### Command options
 
 `shake-source-maps upload <directory> [options]`
+
+You can also run the command yourself, for example to repeat an upload that failed,
+or to upload the source maps of an earlier build that you kept:
+
+```bash title="Terminal"
+SHAKE_API_KEY=<app-api-key> npx @shakebugs/source-maps upload dist --app-version 1.2.0
+```
 
 | Option | Meaning |
 | --- | --- |
