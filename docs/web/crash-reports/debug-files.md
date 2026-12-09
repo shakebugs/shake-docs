@@ -66,8 +66,6 @@ values={[
 
 <TabItem value="react">
 
-Using Next.js? See the **Next.js** tab.
-
 **If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `react()`:
 
 ```javascript title="vite.config.js"
@@ -139,8 +137,6 @@ Then change the `build` script in _package.json_: build with webpack, and add th
 
 <TabItem value="vue">
 
-Using Nuxt? See the **Nuxt** tab.
-
 **If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `vue()`:
 
 ```javascript title="vite.config.js"
@@ -204,8 +200,6 @@ If your _nuxt.config.ts_ sets `builder: 'webpack'`, see the **Other** tab.
 </TabItem>
 
 <TabItem value="svelte">
-
-Using SvelteKit? See the **SvelteKit** tab.
 
 **If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `svelte()`:
 
