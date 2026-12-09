@@ -46,9 +46,8 @@ In the examples, `1.2.0` stands for the version of your app. You pass the same v
 groupId="framework"
 defaultValue="vite"
 values={[
-{ label: 'Vite (React, Vue, Svelte)', value: 'vite'},
+{ label: 'Vite (React, Vue, Svelte, SvelteKit)', value: 'vite'},
 { label: 'webpack', value: 'webpack'},
-{ label: 'SvelteKit', value: 'sveltekit'},
 { label: 'Nuxt', value: 'nuxt'},
 { label: 'Angular', value: 'angular'},
 { label: 'Next.js', value: 'nextjs'},
@@ -57,11 +56,11 @@ values={[
 
 <TabItem value="vite">
 
-Add the plugin to the `plugins` of _vite.config.js_, after the plugin of your framework:
+Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after the plugin of your framework:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react'; // or the plugin of Vue or Svelte
+import react from '@vitejs/plugin-react'; // or the plugin of Vue, Svelte or SvelteKit
 // highlight-next-line
 import shakeSourceMaps from '@shakebugs/source-maps/vite';
 
@@ -72,6 +71,7 @@ export default defineConfig({
 ```
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
+In a SvelteKit app it uploads the source maps of the scripts that run in the browser, not of your server code.
 
 </TabItem>
 
@@ -99,30 +99,10 @@ Create React App doesn't let you change its webpack config. For it, use [the com
 
 </TabItem>
 
-<TabItem value="sveltekit">
-
-Add the plugin to the `plugins` of _vite.config.ts_, after `sveltekit()`:
-
-```javascript title="vite.config.ts"
-import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
-// highlight-next-line
-import shakeSourceMaps from '@shakebugs/source-maps/vite';
-
-export default defineConfig({
-    // highlight-next-line
-    plugins: [sveltekit(), shakeSourceMaps({ appVersion: '1.2.0' })],
-});
-```
-
-You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
-It uploads the source maps of the scripts that run in the browser, not of your server code.
-
-</TabItem>
-
 <TabItem value="nuxt">
 
-Add two lines to _nuxt.config.ts_: one turns on the source maps of the browser scripts, the other adds the plugin.
+Nuxt builds with Vite, but it has no _vite.config_: you set up Vite in _nuxt.config.ts_.
+Add two lines there: one turns on the source maps of the browser scripts, the other adds the plugin.
 
 ```javascript title="nuxt.config.ts"
 // highlight-next-line
