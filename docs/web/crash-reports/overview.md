@@ -35,7 +35,7 @@ When this module is [enabled](/web/crash-reports/enable), you have two options f
 
 Shake reports uncaught errors and unhandled promise rejections in your JavaScript code.
 Errors your framework catches, for example in a React error boundary, aren't reported automatically,
-see [how to report them](/web/crash-reports/handling-error#errors-caught-by-frameworks).
+see [how to report them](/web/crash-reports/framework-errors).
 Errors in scripts from other domains that don't allow it aren't reported, see [how to enable them](/web/crash-reports/enable).
 
 ## Repeated errors

@@ -59,5 +59,9 @@ Load these scripts with the `crossorigin` attribute, and serve them with the `Ac
 
 :::
 
-Upload the [debug files](/web/crash-reports/debug-files) of your release builds
-and then [test crash reporting](/web/crash-reports/test-it-out) in your app.
+Next:
+
+* If your app uses React, Next.js, Vue, Nuxt, Svelte, SvelteKit or Angular, add the plugin that
+  [reports the errors your framework catches](/web/crash-reports/framework-errors).
+* Upload the [debug files](/web/crash-reports/debug-files) of your release builds.
+* [Test crash reporting](/web/crash-reports/test-it-out) in your app.
