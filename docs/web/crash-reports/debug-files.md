@@ -54,17 +54,19 @@ groupId="framework"
 defaultValue="react"
 values={[
 { label: 'React', value: 'react'},
+{ label: 'Next.js', value: 'nextjs'},
 { label: 'Vue', value: 'vue'},
+{ label: 'Nuxt', value: 'nuxt'},
 { label: 'Svelte', value: 'svelte'},
 { label: 'SvelteKit', value: 'sveltekit'},
-{ label: 'Nuxt', value: 'nuxt'},
 { label: 'Angular', value: 'angular'},
-{ label: 'Next.js', value: 'nextjs'},
 { label: 'Other', value: 'other'},
 ]
 }>
 
 <TabItem value="react">
+
+Using Next.js? See the **Next.js** tab.
 
 **If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `react()`:
 
@@ -104,7 +106,40 @@ You don't need to turn on source maps: both plugins do it, in a way that browser
 
 </TabItem>
 
+<TabItem value="nextjs">
+
+For Next.js 16 and later. Next.js doesn't take the plugin, so you run the upload command of the package after `next build`. Make two changes.
+
+First, turn on the source maps of the browser scripts in _next.config.ts_:
+
+```javascript title="next.config.ts"
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+    // highlight-next-line
+    productionBrowserSourceMaps: true,
+};
+
+export default nextConfig;
+```
+
+Then change the `build` script in _package.json_: build with webpack, and add the upload after it:
+
+```json title="package.json"
+"scripts": {
+  // highlight-next-line
+  "build": "next build --webpack && shake-source-maps upload .next/static --app-version 1.2.0 --delete-after-upload"
+}
+```
+
+* `--webpack` builds with webpack instead of Turbopack, which `next build` uses by default since Next.js 16. Shake can't read the source maps of Turbopack yet.
+* `--delete-after-upload` deletes the source maps after the upload. Next.js has no hidden source maps: your scripts point to them, so without it browsers would load them from your site.
+
+</TabItem>
+
 <TabItem value="vue">
+
+Using Nuxt? See the **Nuxt** tab.
 
 **If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `vue()`:
 
@@ -144,7 +179,33 @@ You don't need to turn on source maps: both plugins do it, in a way that browser
 
 </TabItem>
 
+<TabItem value="nuxt">
+
+For Nuxt 3 and later. Nuxt builds with Vite, but it has no _vite.config_: you set up Vite in _nuxt.config.ts_.
+Add two lines there: one turns on the source maps of the browser scripts, the other adds the plugin.
+
+```javascript title="nuxt.config.ts"
+// highlight-next-line
+import shakeSourceMaps from '@shakebugs/source-maps/vite';
+
+export default defineNuxtConfig({
+    // highlight-start
+    sourcemap: { client: 'hidden' },
+    vite: { plugins: [shakeSourceMaps({ appVersion: '1.2.0' })] },
+    // highlight-end
+});
+```
+
+Nuxt needs the `sourcemap` line, because it turns off source maps in production builds, and the plugin doesn't change Nuxt's settings.
+`'hidden'` means browsers never load them.
+
+If your _nuxt.config.ts_ sets `builder: 'webpack'`, see the **Other** tab.
+
+</TabItem>
+
 <TabItem value="svelte">
+
+Using SvelteKit? See the **SvelteKit** tab.
 
 **If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `svelte()`:
 
@@ -193,28 +254,6 @@ It uploads the source maps of the scripts that run in the browser, not of your s
 
 </TabItem>
 
-<TabItem value="nuxt">
-
-For Nuxt 3 and later. Nuxt builds with Vite, but it has no _vite.config_: you set up Vite in _nuxt.config.ts_.
-Add two lines there: one turns on the source maps of the browser scripts, the other adds the plugin.
-
-```javascript title="nuxt.config.ts"
-// highlight-next-line
-import shakeSourceMaps from '@shakebugs/source-maps/vite';
-
-export default defineNuxtConfig({
-    // highlight-start
-    sourcemap: { client: 'hidden' },
-    vite: { plugins: [shakeSourceMaps({ appVersion: '1.2.0' })] },
-    // highlight-end
-});
-```
-
-Nuxt needs the `sourcemap` line, because it turns off source maps in production builds, and the plugin doesn't change Nuxt's settings.
-`'hidden'` means browsers never load them.
-
-</TabItem>
-
 <TabItem value="angular">
 
 For Angular 17 and later. Angular doesn't take build plugins, so you run the upload command of the package after `ng build`. Make two changes.
@@ -239,37 +278,6 @@ Then add the upload to the `build` script in _package.json_, after `ng build`:
 ```
 
 Replace `<project-name>` with the name of your project: `ng build` writes the scripts for the browser to that folder.
-
-</TabItem>
-
-<TabItem value="nextjs">
-
-For Next.js 16 and later. Next.js doesn't take the plugin, so you run the upload command of the package after `next build`. Make two changes.
-
-First, turn on the source maps of the browser scripts in _next.config.ts_:
-
-```javascript title="next.config.ts"
-import type { NextConfig } from 'next';
-
-const nextConfig: NextConfig = {
-    // highlight-next-line
-    productionBrowserSourceMaps: true,
-};
-
-export default nextConfig;
-```
-
-Then change the `build` script in _package.json_: build with webpack, and add the upload after it:
-
-```json title="package.json"
-"scripts": {
-  // highlight-next-line
-  "build": "next build --webpack && shake-source-maps upload .next/static --app-version 1.2.0 --delete-after-upload"
-}
-```
-
-* `--webpack` builds with webpack instead of Turbopack, which `next build` uses by default since Next.js 16. Shake can't read the source maps of Turbopack yet.
-* `--delete-after-upload` deletes the source maps after the upload. Next.js has no hidden source maps: your scripts point to them, so without it browsers would load them from your site.
 
 </TabItem>
 
