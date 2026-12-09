@@ -37,13 +37,15 @@ npm install --save-dev @shakebugs/source-maps
 
 ### 2. Add it to your build
 
-Pick your build tool or framework:
+Pick your build tool or framework. A React, Vue or Svelte app uses the tab of the tool that builds it:
+**Vite** if your _package.json_ has `vite` in its dependencies, **webpack** if it has `webpack`.
+A Create React App app can't take the plugin; see [Other build tools](#other-build-tools).
 
 <Tabs
 groupId="framework"
 defaultValue="vite"
 values={[
-{ label: 'Vite', value: 'vite'},
+{ label: 'Vite (React, Vue, Svelte)', value: 'vite'},
 { label: 'webpack', value: 'webpack'},
 { label: 'SvelteKit', value: 'sveltekit'},
 { label: 'Nuxt', value: 'nuxt'},
@@ -74,7 +76,7 @@ so browsers never load them.
 
 <TabItem value="webpack">
 
-Add the plugin to _webpack.config.js_, with the version of this build:
+For React, Vue and other apps built with webpack. Add the plugin to _webpack.config.js_, with the version of this build:
 
 ```javascript title="webpack.config.js"
 // highlight-next-line
