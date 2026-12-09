@@ -42,7 +42,7 @@ npm install --save-dev @shakebugs/source-maps
 The package has two ways to upload:
 
 * **A plugin for Vite and one for webpack.** You add it to your build config, and it uploads the source maps at the end of each production build.
-* **The `shake-source-maps` command**, for builds that don't take these plugins, such as Angular and Next.js. You run it after the build.
+* **The `shake-source-maps` command**, for Angular, Next.js and other builds. You run it after the build.
 
 Each tab below shows which one your framework uses, and how to set it up.
 
@@ -66,7 +66,7 @@ values={[
 
 <TabItem value="react">
 
-**If your project has a _vite.config.js_ or _vite.config.ts_ file**, add the plugin to its `plugins`, after `react()`:
+Add the plugin to the `plugins` of _vite.config.js_ (or _vite.config.ts_), after `react()`:
 
 ```javascript title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -83,30 +83,13 @@ export default defineConfig({
 });
 ```
 
-**If it has a _webpack.config.js_ file**, add the webpack plugin to its `plugins`:
-
-```javascript title="webpack.config.js"
-// highlight-next-line
-const { shakeSourceMaps } = require('@shakebugs/source-maps/webpack');
-
-module.exports = {
-    plugins: [
-        // ...your other plugins
-        // highlight-next-line
-        shakeSourceMaps({ appVersion: '1.2.0' }),
-    ],
-};
-```
-
-You don't need to turn on source maps: both plugins do it, in a way that browsers never load them.
-
-**Otherwise**, for example with Create React App, see the **Other** tab.
+You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
 </TabItem>
 
 <TabItem value="nextjs">
 
-For Next.js 16 and later. Next.js doesn't take the plugin, so you run the upload command of the package after `next build`. Make two changes.
+For Next.js 16 and later. You run the upload command of the package after `next build`. Make two changes.
 
 First, turn on the source maps of the browser scripts in _next.config.ts_:
 
@@ -156,8 +139,6 @@ export default defineConfig({
 
 You don't need to turn on source maps: the plugin does it, in a way that browsers never load them.
 
-If your project has no _vite.config_ file, for example with Vue CLI, see the **Other** tab.
-
 </TabItem>
 
 <TabItem value="nuxt">
@@ -179,8 +160,6 @@ export default defineNuxtConfig({
 
 Nuxt needs the `sourcemap` line, because it turns off source maps in production builds, and the plugin doesn't change Nuxt's settings.
 `'hidden'` means browsers never load them.
-
-If your _nuxt.config.ts_ sets `builder: 'webpack'`, see the **Other** tab.
 
 </TabItem>
 
