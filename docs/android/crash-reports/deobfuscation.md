@@ -59,6 +59,10 @@ def shakeFailBuildOnError = ['1', 'true'].contains(System.getenv('SHAKE_FAIL_BUI
 
 androidComponents {
     onVariants(selector().all()) { variant ->
+        // Only a variant that runs R8 has a mapping file of its own. Without this check an old mapping.txt, left in the
+        // build directory from a time minification was on, would be uploaded on every build.
+        if (!variant.minifyEnabled) return
+
         def variantName = variant.name
         def taskSuffix = variantName.substring(0, 1).toUpperCase() + variantName.substring(1)
         def variantAppId = variant.applicationId
@@ -162,6 +166,10 @@ InvokerHelper.invokeMethod(shakeAndroidComponents, "onVariants", arrayOf(shakeAl
 
 @Suppress("UNCHECKED_CAST")
 fun shakeRegisterUpload(variant: Any) {
+    // Only a variant that runs R8 has a mapping file of its own. Without this check an old mapping.txt, left in the
+    // build directory from a time minification was on, would be uploaded on every build.
+    if (variant.shakeProperty("minifyEnabled") != true) return
+
     val variantName = variant.shakeProperty("name") as String
     val taskSuffix = variantName.replaceFirstChar { it.uppercase() }
     val variantAppId = variant.shakeProperty("applicationId") as Provider<String>
@@ -238,8 +246,9 @@ apply(from = "upload_mapper_task.gradle.kts")
 
 </Tabs>
 
-After every build that creates a mapping file, the task uploads it with the application id and the version of that build,
-so it also works with flavors. Debug builds create a mapping file only if you turn on R8 for them.
+After every build of a variant with **minifyEnabled** set to _true_, the task uploads the mapping file of that build with its
+application id and version, so it also works with flavors. Variants without minification, usually debug, get no upload task,
+so an old _mapping.txt_ left in the build directory is never uploaded.
 The upload uses `curl`, which comes with macOS, Linux and Windows 10 and newer.
 
 Set your api key from [your app settings](https://app.shakebugs.com/administration/apps) as the `SHAKE_API_KEY_ANDROID` environment variable
