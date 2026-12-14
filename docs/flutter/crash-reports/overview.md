@@ -61,6 +61,29 @@ Just like the [Feedback](/flutter/user-feedback/overview.md) module, the Crashes
 This means that crash reports also come to you with an [auto screenshot](/flutter/configuration-and-data/auto-screenshot.md),
 an [auto screen recording](/flutter/configuration-and-data/auto-screen-recording.md)
 of what happened before the crash, an [activity history](/flutter/configuration-and-data/activity-history.md) and other useful data.
+You can leave the screenshot and the screen recording out of crash reports, see [below](#screenshot-and-screen-recording).
+
+## Screenshot and screen recording
+
+Crash reports include a screenshot of your app at the moment of the crash and,
+if [auto screen recording](/flutter/configuration-and-data/auto-screen-recording.md) is on, a recording of what happened before it.
+Both fatal and non-fatal crash reports include them, Dart errors included.
+
+To leave them out of crash reports:
+
+```dart title="main.dart"
+// highlight-next-line
+Shake.setCrashScreenshotIncluded(false);
+// highlight-next-line
+Shake.setCrashVideoIncluded(false);
+```
+
+These settings apply to crash reports only. Feedback your users send keeps its
+[auto screenshot](/flutter/configuration-and-data/auto-screenshot.md), which has its own setting.
+
+* Both are enabled by default.
+* The setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
+* [App hang reports](/flutter/crash-reports/app-hangs) never include a screenshot or a screen recording, so these settings don't affect them.
 
 <p class="p2 mt-80 mb-10">⚡️ Shake is improved every week.
 Stumbled upon a <a href="https://feedback.shakebugs.com/bugs">bug</a>?

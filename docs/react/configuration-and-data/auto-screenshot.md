@@ -38,7 +38,7 @@ would always have the identical screenshot attached. That would be both confusin
 />
 </table>
 
-Disable auto screenshot using the following snippet:
+Disable auto screenshot on feedback using the following snippet:
 
 <Tabs
 groupId="react"
@@ -53,7 +53,7 @@ values={[
 
 ```javascript title="index.js"
 // highlight-next-line
-Shake.setScreenshotIncluded(false);
+Shake.setFeedbackScreenshotIncluded(false);
 ```
 
 </TabItem>
@@ -62,11 +62,20 @@ Shake.setScreenshotIncluded(false);
 
 ```typescript title="index.ts"
 // highlight-next-line
-Shake.setScreenshotIncluded(false);
+Shake.setFeedbackScreenshotIncluded(false);
 ```
 
 </TabItem>
 </Tabs>
+
+This setting applies to feedback only. Crash reports have their own setting, see
+[Crash reports](/react/crash-reports/overview#screenshot-and-screen-recording).
+
+:::note
+
+`setScreenshotIncluded` from earlier versions still works the same way, but it's deprecated.
+
+:::
 
 ## Privacy
 Visit [Protect sensitive data](/react/configuration-and-data/manage-sensitive-data/#views) to learn

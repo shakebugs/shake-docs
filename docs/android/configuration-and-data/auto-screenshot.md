@@ -43,7 +43,7 @@ would always have the identical screenshot attached. That would be both confusin
 />
 </table>
 
-Disable auto screenshot using the following snippet:
+Disable auto screenshot on feedback using the following snippet:
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -61,7 +61,7 @@ import TabItem from '@theme/TabItem';
 
 ```java title="App.java"
 // highlight-next-line
-Shake.getReportConfiguration().setScreenshotIncluded(false);
+Shake.getReportConfiguration().setFeedbackScreenshotIncluded(false);
 ```
 
 </TabItem>
@@ -70,11 +70,20 @@ Shake.getReportConfiguration().setScreenshotIncluded(false);
 
 ```kotlin title="App.kt"
 // highlight-next-line
-Shake.getReportConfiguration().isScreenshotIncluded = false
+Shake.getReportConfiguration().isFeedbackScreenshotIncluded = false
 ```
 
 </TabItem>
 </Tabs>
+
+This setting applies to feedback only. Crash reports have their own setting, see
+[Crash reports](/android/crash-reports/overview#screenshot-and-screen-recording).
+
+:::note
+
+`setScreenshotIncluded` from earlier versions still works the same way, but it's deprecated.
+
+:::
 
 ## Privacy
 Visit [Protect sensitive data](/android/configuration-and-data/manage-sensitive-data/#views) to learn

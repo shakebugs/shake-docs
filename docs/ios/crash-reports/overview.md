@@ -58,6 +58,59 @@ Just like the [Feedback](/ios/user-feedback/overview.md) module, the Crashes mod
 This means that crash reports also come to you with an [auto screenshot](/ios/configuration-and-data/auto-screenshot.md),
 an [auto screen recording](/ios/configuration-and-data/auto-screen-recording.md)
 of what happened before the crash, an [activity history](/ios/configuration-and-data/activity-history.md) and other useful data.
+You can leave the screenshot and the screen recording out of crash reports, see [below](#screenshot-and-screen-recording).
+
+## Screenshot and screen recording
+
+Crash reports include a screenshot of your app at the moment of the crash and,
+if [auto screen recording](/ios/configuration-and-data/auto-screen-recording.md) is on, a recording of what happened before it.
+Both fatal and non-fatal crash reports include them.
+
+To leave them out of crash reports:
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs
+  groupId="ios"
+  defaultValue="swift"
+  values={[
+    { label: 'Objective-C', value: 'objectivec'},
+    { label: 'Swift', value: 'swift'},
+  ]
+}>
+
+<TabItem value="objectivec">
+
+```objectivec title="AppDelegate.m"
+// highlight-next-line
+SHKShake.configuration.isCrashScreenshotIncluded = false;
+// highlight-next-line
+SHKShake.configuration.isCrashVideoIncluded = false;
+```
+
+</TabItem>
+
+<TabItem value="swift">
+
+```swift title="AppDelegate.swift"
+// highlight-next-line
+Shake.configuration.isCrashScreenshotIncluded = false
+// highlight-next-line
+Shake.configuration.isCrashVideoIncluded = false
+```
+
+</TabItem>
+
+</Tabs>
+
+These settings apply to crash reports only. Feedback your users send keeps its
+[auto screenshot](/ios/configuration-and-data/auto-screenshot.md), which has its own setting.
+
+* Both are enabled by default.
+* The setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
+* [App hang reports](/ios/crash-reports/app-hangs) never include a screenshot or a screen recording, so these settings don't affect them.
+* The screenshot is taken while the crash is being recorded, so now and then a crash report may come without one.
 
 <p class="p2 mt-80 mb-10">⚡️ Shake is improved every week.
 Stumbled upon a <a href="https://feedback.shakebugs.com/bugs">bug</a>?

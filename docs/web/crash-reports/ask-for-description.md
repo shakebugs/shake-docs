@@ -67,6 +67,45 @@ Shake.config.isAskForCrashDescription = true;
 
 </Tabs>
 
+## Screenshot
+
+When the dialog is shown, Shake also takes a screenshot of the page at the moment of the crash and attaches it to the crash report.
+Crash reports sent silently, without the dialog, don't include a screenshot.
+
+To leave the screenshot out:
+
+<Tabs
+groupId="web"
+defaultValue="javascript"
+values={[
+{ label: 'Javascript', value: 'javascript'},
+{ label: 'Typescript', value: 'typescript'},
+]
+}>
+
+<TabItem value="javascript">
+
+```javascript title="index.js"
+// highlight-next-line
+Shake.config.isCrashScreenshotIncluded = false;
+```
+
+</TabItem>
+
+<TabItem value="typescript">
+
+```typescript title="index.ts"
+// highlight-next-line
+Shake.config.isCrashScreenshotIncluded = false;
+```
+
+</TabItem>
+
+</Tabs>
+
+This setting applies to crash reports only. Feedback keeps its [auto screenshot](/web/configuration-and-data/screen-capture), which has its own setting.
+It is enabled by default.
+
 ## When the dialog is shown
 
 Your app keeps running after the crash, so the dialog is shown right away.

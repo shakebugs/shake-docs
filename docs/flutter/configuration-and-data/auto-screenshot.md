@@ -36,9 +36,18 @@ would always have the identical screenshot attached. That would be both confusin
 />
 </table>
 
-Disable auto screenshot using the following snippet:
+Disable auto screenshot on feedback using the following snippet:
 
 ```dart title="main.dart"
 // highlight-next-line
-Shake.setScreenshotIncluded(false);
+Shake.setFeedbackScreenshotIncluded(false);
 ```
+
+This setting applies to feedback only. Crash reports have their own setting, see
+[Crash reports](/flutter/crash-reports/overview#screenshot-and-screen-recording).
+
+:::note
+
+`setScreenshotIncluded` from earlier versions still works the same way, but it's deprecated.
+
+:::

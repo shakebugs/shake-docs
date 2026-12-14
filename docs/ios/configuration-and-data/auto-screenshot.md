@@ -36,7 +36,7 @@ would always have the identical screenshot attached. That would be both confusin
 />
 </table>
 
-Disable auto screenshot using the following snippet:
+Disable auto screenshot on feedback using the following snippet:
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -54,7 +54,7 @@ import TabItem from '@theme/TabItem';
 
 ```objectivec title="AppDelegate.m"
 //highlight-next-line
-SHKShake.configuration.isScreenshotIncluded = false;
+SHKShake.configuration.isFeedbackScreenshotIncluded = false;
 ```
 
 </TabItem>
@@ -63,12 +63,21 @@ SHKShake.configuration.isScreenshotIncluded = false;
 
 ```swift title="AppDelegate.swift"
 //highlight-next-line
-Shake.configuration.isScreenshotIncluded = false
+Shake.configuration.isFeedbackScreenshotIncluded = false
 ```
 
 </TabItem>
 </Tabs>
 
+
+This setting applies to feedback only. Crash reports have their own setting, see
+[Crash reports](/ios/crash-reports/overview#screenshot-and-screen-recording).
+
+:::note
+
+`isScreenshotIncluded` from earlier versions still works the same way, but it's deprecated.
+
+:::
 
 ## Privacy
 
