@@ -25,14 +25,14 @@ For example, if you want to set *red* color as brand color of your app instead t
 
 ```css title="index.css"
 :root {
-    --shake-sdk-color-accent: red !important;
+    --shake-sdk-color-accent: red;
 }
 ```
 
 :::note
 
-To make sure that CSS variable is applied correctly and to avoid CSS importance problem,
-we recommend using `!important` flag when changing Shake SDK CSS variables.
+Your variables take precedence over Shake's defaults whether your CSS loads before or after Shake's, so you don't need the `!important` flag.
+Themes that already use it keep working.
 
 :::
 
@@ -499,12 +499,12 @@ If you want to use different color scheme for dark and light mode, you can use *
 
 ```css title="index.css"
 :root {
-    --shake-sdk-background-color-primary: white !important;
+    --shake-sdk-background-color-primary: white;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --shake-sdk-background-color-primary: black !important;
+        --shake-sdk-background-color-primary: black;
     }
 }
 ```
