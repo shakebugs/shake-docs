@@ -126,13 +126,6 @@ let myDynamicBackground = UIColor { trait in
 </TabItem>
 </Tabs>
 
-:::note
-
-Dynamic colors are available from iOS 13. If you want to support dark and light mode on older versions, you should
-implement theme configuration listener and set appropriate colors through Shake method.
-
-:::
-
 
 ## Changing the default theme
 

@@ -90,7 +90,7 @@ The [latest available Shake SDK version](/flutter/releases) is <FlutterVersion/>
 Shake SDK works on:
 * Flutter 1.12 or newer
 * Android 7.0 or newer
-* iOS 12.0 or newer
+* iOS 15.0 or newer
 
 <p class="p2 mt-80 mb-10">⚡️ Shake is improved every week.
 Stumbled upon a <a href="https://feedback.shakebugs.com/bugs">bug</a>?
