@@ -38,6 +38,18 @@ Shake.setAutoVideoRecording(true);
 
 Duration of the auto-attached screen recording is 15 seconds.
 
+## Feedback and crash reports
+
+The screen recording is attached to both feedback and [crash reports](/flutter/crash-reports/overview#screenshot-and-screen-recording).
+To keep it for crash reports only, leave it out of feedback:
+
+```dart title="main.dart"
+// highlight-next-line
+Shake.setFeedbackVideoIncluded(false);
+```
+
+The recording keeps running for crash reports. Both settings are enabled by default.
+
 ## Privacy
 
 With this feature turned on, a system dialog will ask your testers if they want to allow your app

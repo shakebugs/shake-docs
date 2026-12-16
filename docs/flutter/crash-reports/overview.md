@@ -78,8 +78,9 @@ Shake.setCrashScreenshotIncluded(false);
 Shake.setCrashVideoIncluded(false);
 ```
 
-These settings apply to crash reports only. Feedback your users send keeps its
-[auto screenshot](/flutter/configuration-and-data/auto-screenshot.md), which has its own setting.
+These settings apply to crash reports only. Feedback has its own
+[screenshot](/flutter/configuration-and-data/auto-screenshot.md) and
+[screen recording](/flutter/configuration-and-data/auto-screen-recording#feedback-and-crash-reports) settings.
 
 * Both are enabled by default.
 * The setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.

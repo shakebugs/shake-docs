@@ -63,6 +63,41 @@ Shake.getReportConfiguration().isAutoVideoRecording = true
 
 Duration of the auto-attached screen recording is 15 seconds.
 
+## Feedback and crash reports
+
+The screen recording is attached to both feedback and [crash reports](/android/crash-reports/overview#screenshot-and-screen-recording).
+To keep it for crash reports only, leave it out of feedback:
+
+<Tabs
+  groupId="android"
+  defaultValue="kotlin"
+  values={[
+    { label: 'Java', value: 'java'},
+    { label: 'Kotlin', value: 'kotlin'},
+  ]
+}>
+
+<TabItem value="java">
+
+```java title="App.java"
+// highlight-next-line
+Shake.getReportConfiguration().setFeedbackVideoIncluded(false);
+```
+
+</TabItem>
+
+<TabItem value="kotlin">
+
+```kotlin title="App.kt"
+// highlight-next-line
+Shake.getReportConfiguration().isFeedbackVideoIncluded = false
+```
+
+</TabItem>
+</Tabs>
+
+The recording keeps running for crash reports. Both settings are enabled by default.
+
 ## Privacy
 
 With this feature turned on, a system dialog will ask your testers if they want to allow your app

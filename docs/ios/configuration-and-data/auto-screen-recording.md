@@ -71,6 +71,41 @@ Screen recording works on iOS 13+ devices only.
 It may also not work on iOS simulator and could produce console warnings.
 :::
 
+## Feedback and crash reports
+
+The screen recording is attached to both feedback and [crash reports](/ios/crash-reports/overview#screenshot-and-screen-recording).
+To keep it for crash reports only, leave it out of feedback:
+
+<Tabs
+  groupId="ios"
+  defaultValue="swift"
+  values={[
+    { label: 'Objective-C', value: 'objectivec'},
+    { label: 'Swift', value: 'swift'},
+  ]
+}>
+
+<TabItem value="objectivec">
+
+```objectivec title="AppDelegate.m"
+// highlight-next-line
+SHKShake.configuration.isFeedbackVideoIncluded = false;
+```
+
+</TabItem>
+
+<TabItem value="swift">
+
+```swift title="AppDelegate.swift"
+// highlight-next-line
+Shake.configuration.isFeedbackVideoIncluded = false
+```
+
+</TabItem>
+</Tabs>
+
+The recording keeps running for crash reports. Both settings are enabled by default.
+
 ## Privacy
 
 With this feature turned on, a system dialog will ask your testers if they want to allow your app
