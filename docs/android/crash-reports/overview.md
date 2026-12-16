@@ -83,9 +83,9 @@ import TabItem from '@theme/TabItem';
 
 ```java title="App.java"
 // highlight-next-line
-Shake.setCrashScreenshotIncluded(false);
+Shake.getReportConfiguration().setCrashScreenshotIncluded(false);
 // highlight-next-line
-Shake.setCrashVideoIncluded(false);
+Shake.getReportConfiguration().setCrashVideoIncluded(false);
 ```
 
 </TabItem>
@@ -94,9 +94,9 @@ Shake.setCrashVideoIncluded(false);
 
 ```kotlin title="App.kt"
 // highlight-next-line
-Shake.setCrashScreenshotIncluded(false)
+Shake.getReportConfiguration().isCrashScreenshotIncluded = false
 // highlight-next-line
-Shake.setCrashVideoIncluded(false)
+Shake.getReportConfiguration().isCrashVideoIncluded = false
 ```
 
 </TabItem>

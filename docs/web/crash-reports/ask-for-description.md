@@ -87,7 +87,7 @@ values={[
 
 ```javascript title="index.js"
 // highlight-next-line
-Shake.config.isCrashScreenshotIncluded = false;
+Shake.report.crashScreenshotIncluded = false;
 ```
 
 </TabItem>
@@ -96,7 +96,7 @@ Shake.config.isCrashScreenshotIncluded = false;
 
 ```typescript title="index.ts"
 // highlight-next-line
-Shake.config.isCrashScreenshotIncluded = false;
+Shake.report.crashScreenshotIncluded = false;
 ```
 
 </TabItem>
