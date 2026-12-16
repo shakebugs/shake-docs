@@ -22,9 +22,9 @@ Turn off this feature in production!
 :::
 
 ## Enable
-Auto screen recording is disabled by default. To enable it:
-1. Call `Shake.setAutoVideoRecording(true)`.
-1. Then, start Shake with `Shake.start()`.
+
+Auto screen recording is disabled by default. Choose the reports that get the recording,
+then start Shake with `Shake.start()`:
 
 <Tabs
 groupId="react"
@@ -39,7 +39,9 @@ values={[
 
 ```javascript title="index.js"
 // highlight-next-line
-Shake.setAutoVideoRecording(true);
+Shake.setFeedbackVideoIncluded(true);
+// highlight-next-line
+Shake.setCrashVideoIncluded(true);
 ```
 
 </TabItem>
@@ -48,7 +50,9 @@ Shake.setAutoVideoRecording(true);
 
 ```typescript title="index.ts"
 // highlight-next-line
-Shake.setAutoVideoRecording(true);
+Shake.setFeedbackVideoIncluded(true);
+// highlight-next-line
+Shake.setCrashVideoIncluded(true);
 ```
 
 </TabItem>
@@ -62,42 +66,16 @@ Shake.setAutoVideoRecording(true);
 />
 </table>
 
-Duration of the auto-attached screen recording is 15 seconds.
+Shake attaches the last 15 seconds of the recording.
 
-## Feedback and crash reports
+* `setFeedbackVideoIncluded` attaches the recording to the feedback your users send.
+* `setCrashVideoIncluded` attaches it to [crash reports](/react/crash-reports/overview#screenshot-and-screen-recording).
+* The screen is recorded while one of them is on and its module is enabled. Turn on just one
+to record for those reports only: crash reports get a recording even with user feedback turned off.
 
-The screen recording is attached to both feedback and [crash reports](/react/crash-reports/overview#screenshot-and-screen-recording).
-To keep it for crash reports only, leave it out of feedback:
-
-<Tabs
-groupId="react"
-defaultValue="javascript"
-values={[
-{ label: 'Javascript', value: 'javascript'},
-{ label: 'Typescript', value: 'typescript'},
-]
-}>
-
-<TabItem value="javascript">
-
-```javascript title="index.js"
-// highlight-next-line
-Shake.setFeedbackVideoIncluded(false);
-```
-
-</TabItem>
-
-<TabItem value="typescript">
-
-```typescript title="index.ts"
-// highlight-next-line
-Shake.setFeedbackVideoIncluded(false);
-```
-
-</TabItem>
-</Tabs>
-
-The recording keeps running for crash reports. Both settings are enabled by default.
+:::note
+`setAutoVideoRecording` is deprecated. It turns both settings on or off.
+:::
 
 ## Privacy
 

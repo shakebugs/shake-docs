@@ -66,11 +66,10 @@ You can leave the screenshot and the screen recording out of crash reports, see 
 
 ## Screenshot and screen recording
 
-Crash reports include a screenshot of your app at the moment of the crash and,
-if [auto screen recording](/react/configuration-and-data/auto-screen-recording.md) is on, a recording of what happened before it.
-Both fatal and non-fatal crash reports include them, JavaScript crashes included.
+Crash reports include a screenshot of your app at the moment of the crash. They can also include
+a screen recording of the 15 seconds before it. Both fatal and non-fatal crash reports include them, JavaScript crashes included.
 
-To leave them out of crash reports:
+To leave out the screenshot and attach the screen recording:
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -90,7 +89,7 @@ import TabItem from '@theme/TabItem';
 // highlight-next-line
 Shake.setCrashScreenshotIncluded(false);
 // highlight-next-line
-Shake.setCrashVideoIncluded(false);
+Shake.setCrashVideoIncluded(true);
 ```
 
 </TabItem>
@@ -101,7 +100,7 @@ Shake.setCrashVideoIncluded(false);
 // highlight-next-line
 Shake.setCrashScreenshotIncluded(false);
 // highlight-next-line
-Shake.setCrashVideoIncluded(false);
+Shake.setCrashVideoIncluded(true);
 ```
 
 </TabItem>
@@ -110,9 +109,10 @@ Shake.setCrashVideoIncluded(false);
 
 These settings apply to crash reports only. Feedback has its own
 [screenshot](/react/configuration-and-data/auto-screenshot.md) and
-[screen recording](/react/configuration-and-data/auto-screen-recording#feedback-and-crash-reports) settings.
+[screen recording](/react/configuration-and-data/auto-screen-recording.md) settings.
 
-* Both are enabled by default.
+* The screenshot is included by default. The screen recording isn't, because the system asks the user
+for permission to record the screen. See [Auto screen recording](/react/configuration-and-data/auto-screen-recording.md).
 * The setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
 * [App hang reports](/react/crash-reports/app-hangs) never include a screenshot or a screen recording, so these settings don't affect them.
 

@@ -19,9 +19,9 @@ Turn off this feature in production!
 :::
 
 ## Enable
-Auto screen recording is disabled by default. To enable it:
-1. Call `Shake.configuration.isAutoVideoRecording = true` first.
-1. Then, start Shake with `Shake.start()`.
+
+Auto screen recording is disabled by default. Choose the reports that get the recording,
+then start Shake with `Shake.start()`:
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -39,7 +39,9 @@ import TabItem from '@theme/TabItem';
 
 ```objectivec title="AppDelegate.m"
 // highlight-next-line
-SHKShake.configuration.isAutoVideoRecordingEnabled = true;
+SHKShake.configuration.isFeedbackVideoIncluded = true;
+// highlight-next-line
+SHKShake.configuration.isCrashVideoIncluded = true;
 ```
 
 </TabItem>
@@ -48,7 +50,9 @@ SHKShake.configuration.isAutoVideoRecordingEnabled = true;
 
 ```swift title="AppDelegate.swift"
 // highlight-next-line
-Shake.configuration.isAutoVideoRecordingEnabled = true
+Shake.configuration.isFeedbackVideoIncluded = true
+// highlight-next-line
+Shake.configuration.isCrashVideoIncluded = true
 ```
 
 </TabItem>
@@ -63,7 +67,7 @@ Shake.configuration.isAutoVideoRecordingEnabled = true
 
 </table>
 
-Duration of the auto-attached screen recording is 15 seconds.
+Shake attaches the last 15 seconds of the recording.
 
 :::note
 Screen recording works on iOS 13+ devices only.
@@ -71,40 +75,14 @@ Screen recording works on iOS 13+ devices only.
 It may also not work on iOS simulator and could produce console warnings.
 :::
 
-## Feedback and crash reports
+* `isFeedbackVideoIncluded` attaches the recording to the feedback your users send.
+* `isCrashVideoIncluded` attaches it to [crash reports](/ios/crash-reports/overview#screenshot-and-screen-recording).
+* The screen is recorded while one of them is on and its module is enabled. Turn on just one
+to record for those reports only: crash reports get a recording even with user feedback turned off.
 
-The screen recording is attached to both feedback and [crash reports](/ios/crash-reports/overview#screenshot-and-screen-recording).
-To keep it for crash reports only, leave it out of feedback:
-
-<Tabs
-  groupId="ios"
-  defaultValue="swift"
-  values={[
-    { label: 'Objective-C', value: 'objectivec'},
-    { label: 'Swift', value: 'swift'},
-  ]
-}>
-
-<TabItem value="objectivec">
-
-```objectivec title="AppDelegate.m"
-// highlight-next-line
-SHKShake.configuration.isFeedbackVideoIncluded = false;
-```
-
-</TabItem>
-
-<TabItem value="swift">
-
-```swift title="AppDelegate.swift"
-// highlight-next-line
-Shake.configuration.isFeedbackVideoIncluded = false
-```
-
-</TabItem>
-</Tabs>
-
-The recording keeps running for crash reports. Both settings are enabled by default.
+:::note
+`isAutoVideoRecordingEnabled` is deprecated. It turns both settings on or off.
+:::
 
 ## Privacy
 

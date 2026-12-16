@@ -310,7 +310,9 @@ You can disable [Screen Recording](/ios/configuration-and-data/auto-screen-recor
 
 ```objectivec title="AppDelegate.m"
 // highlight-next-line
-SHKShake.configuration.isAutoVideoRecordingEnabled = false;
+SHKShake.configuration.isFeedbackVideoIncluded = false;
+// highlight-next-line
+SHKShake.configuration.isCrashVideoIncluded = false;
 ```
 
 </TabItem>
@@ -319,7 +321,9 @@ SHKShake.configuration.isAutoVideoRecordingEnabled = false;
 
 ```swift title="AppDelegate.swift"
 // highlight-next-line
-Shake.configuration.isAutoVideoRecordingEnabled = false
+Shake.configuration.isFeedbackVideoIncluded = false
+// highlight-next-line
+Shake.configuration.isCrashVideoIncluded = false
 ```
 
 </TabItem>

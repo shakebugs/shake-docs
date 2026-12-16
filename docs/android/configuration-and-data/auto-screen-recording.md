@@ -21,9 +21,9 @@ Turn off this feature in production!
 :::
 
 ## Enable
-Auto screen recording is disabled by default. To enable it:
-1. Call `Shake.getReportConfiguration().setAutoVideoRecording(true)`.
-1. Then, start Shake with `Shake.start()`.
+
+Auto screen recording is disabled by default. Choose the reports that get the recording,
+then start Shake with `Shake.start()`:
 
 <Tabs
   groupId="android"
@@ -38,7 +38,9 @@ Auto screen recording is disabled by default. To enable it:
 
 ```java title="App.java"
 // highlight-next-line
-Shake.getReportConfiguration().setAutoVideoRecording(true);
+Shake.getReportConfiguration().setFeedbackVideoIncluded(true);
+// highlight-next-line
+Shake.getReportConfiguration().setCrashVideoIncluded(true);
 ```
 
 </TabItem>
@@ -47,7 +49,9 @@ Shake.getReportConfiguration().setAutoVideoRecording(true);
 
 ```kotlin title="App.kt"
 // highlight-next-line
-Shake.getReportConfiguration().isAutoVideoRecording = true
+Shake.getReportConfiguration().isFeedbackVideoIncluded = true
+// highlight-next-line
+Shake.getReportConfiguration().isCrashVideoIncluded = true
 ```
 
 </TabItem>
@@ -61,42 +65,16 @@ Shake.getReportConfiguration().isAutoVideoRecording = true
 />
 </table>
 
-Duration of the auto-attached screen recording is 15 seconds.
+Shake attaches the last 15 seconds of the recording.
 
-## Feedback and crash reports
+* `isFeedbackVideoIncluded` attaches the recording to the feedback your users send.
+* `isCrashVideoIncluded` attaches it to [crash reports](/android/crash-reports/overview#screenshot-and-screen-recording).
+* The screen is recorded while one of them is on and its module is enabled. Turn on just one
+to record for those reports only: crash reports get a recording even with user feedback turned off.
 
-The screen recording is attached to both feedback and [crash reports](/android/crash-reports/overview#screenshot-and-screen-recording).
-To keep it for crash reports only, leave it out of feedback:
-
-<Tabs
-  groupId="android"
-  defaultValue="kotlin"
-  values={[
-    { label: 'Java', value: 'java'},
-    { label: 'Kotlin', value: 'kotlin'},
-  ]
-}>
-
-<TabItem value="java">
-
-```java title="App.java"
-// highlight-next-line
-Shake.getReportConfiguration().setFeedbackVideoIncluded(false);
-```
-
-</TabItem>
-
-<TabItem value="kotlin">
-
-```kotlin title="App.kt"
-// highlight-next-line
-Shake.getReportConfiguration().isFeedbackVideoIncluded = false
-```
-
-</TabItem>
-</Tabs>
-
-The recording keeps running for crash reports. Both settings are enabled by default.
+:::note
+`isAutoVideoRecording` is deprecated. It turns both settings on or off.
+:::
 
 ## Privacy
 
