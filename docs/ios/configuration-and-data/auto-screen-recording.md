@@ -76,9 +76,11 @@ It may also not work on iOS simulator and could produce console warnings.
 :::
 
 * `isFeedbackVideoIncluded` attaches the recording to the feedback your users send.
-* `isCrashVideoIncluded` attaches it to [crash reports](/ios/crash-reports/overview#screenshot-and-screen-recording).
+* `isCrashVideoIncluded` attaches the 15 seconds before a crash to fatal and non-fatal crash reports.
 * The screen is recorded while one of them is on and its module is enabled. Turn on just one
 to record for those reports only: crash reports get a recording even with user feedback turned off.
+* For a crash, the setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
+* [App hang reports](/ios/crash-reports/app-hangs) never include a screen recording.
 
 :::note
 `isAutoVideoRecordingEnabled` is deprecated. It turns both settings on or off.

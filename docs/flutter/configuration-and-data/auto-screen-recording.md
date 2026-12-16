@@ -41,9 +41,11 @@ Shake.setCrashVideoIncluded(true);
 Shake attaches the last 15 seconds of the recording.
 
 * `setFeedbackVideoIncluded` attaches the recording to the feedback your users send.
-* `setCrashVideoIncluded` attaches it to [crash reports](/flutter/crash-reports/overview#screenshot-and-screen-recording).
+* `setCrashVideoIncluded` attaches the 15 seconds before a crash to fatal and non-fatal crash reports, Dart errors included.
 * The screen is recorded while one of them is on and its module is enabled. Turn on just one
 to record for those reports only: crash reports get a recording even with user feedback turned off.
+* For a crash, the setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
+* [App hang reports](/flutter/crash-reports/app-hangs) never include a screen recording.
 
 :::note
 `setAutoVideoRecording` is deprecated. It turns both settings on or off.

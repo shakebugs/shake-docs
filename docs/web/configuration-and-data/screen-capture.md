@@ -22,10 +22,10 @@ When Shake is invoked, it automatically captures screen of the app and adds scre
 
 Users can manually remove automatically taken screenshot before sending a ticket.
 
-When Shake [asks your user to describe a crash](/web/crash-reports/ask-for-description), it also takes a screenshot of the page at the moment of the crash.
-That screenshot has [its own setting](/web/crash-reports/ask-for-description#screenshot).
+When Shake [asks your user to describe a crash](/web/crash-reports/ask-for-description), it also takes a screenshot of the page at the moment of the crash
+and attaches it to the crash report. Crash reports sent without that dialog don't include a screenshot.
 
-You can disable automatic screenshot on feedback using the following snippet:
+You can disable automatic screenshot on feedback, crash reports or both using the following snippet:
 
 <Tabs
 groupId="web"
@@ -41,6 +41,8 @@ values={[
 ```javascript title="index.js"
 // highlight-next-line
 Shake.report.feedbackScreenshotIncluded = false;
+// highlight-next-line
+Shake.report.crashScreenshotIncluded = false;
 ```
 
 </TabItem>
@@ -50,10 +52,14 @@ Shake.report.feedbackScreenshotIncluded = false;
 ```typescript title="index.ts"
 // highlight-next-line
 Shake.report.feedbackScreenshotIncluded = false;
+// highlight-next-line
+Shake.report.crashScreenshotIncluded = false;
 ```
 
 </TabItem>
 </Tabs>
+
+Both are enabled by default.
 
 :::note
 

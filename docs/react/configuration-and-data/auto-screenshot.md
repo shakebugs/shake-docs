@@ -6,7 +6,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-> When Shake's New ticket screen is invoked, a screenshot is automatically attached to it.
+> When Shake's New ticket screen is invoked or your app crashes, a screenshot is automatically attached to the ticket or the crash report.
 
 <p class="p2 mt-40">
 You're viewing the React Native docs. Other platforms → &nbsp;
@@ -38,7 +38,7 @@ would always have the identical screenshot attached. That would be both confusin
 />
 </table>
 
-Disable auto screenshot on feedback using the following snippet:
+Disable auto screenshot on feedback, crash reports or both using the following snippet:
 
 <Tabs
 groupId="react"
@@ -54,6 +54,8 @@ values={[
 ```javascript title="index.js"
 // highlight-next-line
 Shake.setFeedbackScreenshotIncluded(false);
+// highlight-next-line
+Shake.setCrashScreenshotIncluded(false);
 ```
 
 </TabItem>
@@ -63,13 +65,18 @@ Shake.setFeedbackScreenshotIncluded(false);
 ```typescript title="index.ts"
 // highlight-next-line
 Shake.setFeedbackScreenshotIncluded(false);
+// highlight-next-line
+Shake.setCrashScreenshotIncluded(false);
 ```
 
 </TabItem>
 </Tabs>
 
-This setting applies to feedback only. Crash reports have their own setting, see
-[Crash reports](/react/crash-reports/overview#screenshot-and-screen-recording).
+* `setFeedbackScreenshotIncluded` controls the screenshot attached to the feedback your users send.
+* `setCrashScreenshotIncluded` controls the screenshot of your app at the moment of a crash, on fatal and non-fatal crash reports, JavaScript crashes included.
+* Both are enabled by default.
+* For a crash, the setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
+* [App hang reports](/react/crash-reports/app-hangs) never include a screenshot.
 
 :::note
 

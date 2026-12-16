@@ -57,59 +57,6 @@ Just like the [Feedback](android/user-feedback/overview.md) module, the Crashes 
 This means that crash reports also come to you with an [auto screenshot](/android/configuration-and-data/auto-screenshot.md),
 an [auto screen recording](/android/configuration-and-data/auto-screen-recording.md)
 of what happened before the crash, an [activity history](/android/configuration-and-data/activity-history.md) and other useful data.
-You can leave the screenshot and the screen recording out of crash reports, see [below](#screenshot-and-screen-recording).
-
-## Screenshot and screen recording
-
-Crash reports include a screenshot of your app at the moment of the crash. They can also include
-a screen recording of the 15 seconds before it. Both fatal and non-fatal crash reports include them.
-
-To leave out the screenshot and attach the screen recording:
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-<Tabs
-  groupId="android"
-  defaultValue="kotlin"
-  values={[
-    { label: 'Java', value: 'java'},
-    { label: 'Kotlin', value: 'kotlin'},
-  ]
-}>
-
-<TabItem value="java">
-
-```java title="App.java"
-// highlight-next-line
-Shake.getReportConfiguration().setCrashScreenshotIncluded(false);
-// highlight-next-line
-Shake.getReportConfiguration().setCrashVideoIncluded(true);
-```
-
-</TabItem>
-
-<TabItem value="kotlin">
-
-```kotlin title="App.kt"
-// highlight-next-line
-Shake.getReportConfiguration().isCrashScreenshotIncluded = false
-// highlight-next-line
-Shake.getReportConfiguration().isCrashVideoIncluded = true
-```
-
-</TabItem>
-
-</Tabs>
-
-These settings apply to crash reports only. Feedback has its own
-[screenshot](/android/configuration-and-data/auto-screenshot.md) and
-[screen recording](/android/configuration-and-data/auto-screen-recording.md) settings.
-
-* The screenshot is included by default. The screen recording isn't, because the system asks the user
-for permission to record the screen. See [Auto screen recording](/android/configuration-and-data/auto-screen-recording.md).
-* The setting in place at the moment of the crash applies, also for a crash report that is sent the next time your app starts.
-* [ANR reports](/android/crash-reports/anrs) never include a screenshot or a screen recording, so these settings don't affect them.
 
 <p class="p2 mt-80 mb-10">⚡️ Shake is improved every week.
 Stumbled upon a <a href="https://feedback.shakebugs.com/bugs">bug</a>?
