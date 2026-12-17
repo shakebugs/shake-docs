@@ -10,6 +10,7 @@ You're viewing the Flutter docs. Other platforms → &nbsp;
 <a href="/docs/ios/user-feedback/enable">iOS</a>&nbsp;
 <a href="/docs/android/user-feedback/enable">Android</a>&nbsp;
 <a href="/docs/react/user-feedback/enable">React Native</a>&nbsp; 
+<a href="/docs/web/user-feedback/enable">Web</a>&nbsp;
 </p>
 
 This is how you disable it:

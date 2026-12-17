@@ -433,6 +433,7 @@ module.exports = {
           label: 'Feedback',
           items: [
             'web/user-feedback/overview',
+            'web/user-feedback/enable',
             'web/user-feedback/invoke',
             'web/user-feedback/silent-user-feedback',
           ]

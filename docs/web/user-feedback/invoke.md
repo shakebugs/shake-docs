@@ -94,6 +94,8 @@ Shake.config.floatingButtonEnabled = false;
 </TabItem>
 </Tabs>
 
+This only hides the button, `Shake.show` still opens Shake. To turn user feedback off completely, [disable the Feedback module](/web/user-feedback/enable).
+
 ## Invoke through code
 
 Shake can be invoked through code by calling the `Shake.show` method anywhere after `Shake.start`.

@@ -73,6 +73,8 @@ Your app keeps running after the crash, so the dialog is shown right away.
 
 Non-fatal errors you report with `Shake.handleError` never show the dialog.
 
+The dialog is never shown while [user feedback is disabled](/web/user-feedback/enable).
+
 ## What happens next
 
 If the user decides they don't want to add their own description (they click outside the dialog or press Escape) → the crash report will be sent to you silently anyway.
