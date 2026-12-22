@@ -13,7 +13,6 @@ You're viewing the Flutter docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/symbolicate">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/deobfuscation">Android</a>&nbsp;
 <a href="/docs/react/crash-reports/debug-files">React Native</a>&nbsp;
-<a href="/docs/web/crash-reports/debug-files">Web</a>&nbsp;
 </p>
 
 ## Introduction

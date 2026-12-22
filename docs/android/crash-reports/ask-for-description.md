@@ -14,7 +14,6 @@ You're viewing the Android docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/ask-for-description">iOS</a>&nbsp;
 <a href="/docs/flutter/crash-reports/ask-for-description">Flutter</a>&nbsp;
 <a href="/docs/react/crash-reports/ask-for-description">React Native</a>&nbsp;
-<a href="/docs/web/crash-reports/ask-for-description">Web</a>&nbsp;
 </p>
 
 

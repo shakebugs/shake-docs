@@ -439,20 +439,6 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Crashes',
-          items: [
-            'web/crash-reports/overview',
-            'web/crash-reports/enable',
-            'web/crash-reports/framework-errors',
-            'web/crash-reports/debug-files',
-            'web/crash-reports/test-it-out',
-            'web/crash-reports/ask-for-description',
-            'web/crash-reports/handling-error',
-            'web/crash-reports/app-hangs'
-          ]
-        },
-        {
-          type: 'category',
           label: 'Users',
           items: [
             'web/users/overview',

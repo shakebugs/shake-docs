@@ -12,7 +12,6 @@ You're viewing the Flutter docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/overview">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/overview">Android</a>&nbsp;
 <a href="/docs/react/crash-reports/overview">React Native</a>&nbsp;
-<a href="/docs/web/crash-reports/overview">Web</a>&nbsp;
 </p>
 
 ## Introduction

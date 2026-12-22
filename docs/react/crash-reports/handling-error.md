@@ -12,7 +12,6 @@ You're viewing the React Native docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/handling-error">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/handling-error">Android</a>&nbsp;
 <a href="/docs/flutter/crash-reports/handling-error">Flutter</a>&nbsp;
-<a href="/docs/web/crash-reports/handling-error">Web</a>&nbsp;
 </p>
 
 ## Introduction

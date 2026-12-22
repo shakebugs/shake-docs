@@ -12,7 +12,6 @@ You're viewing the Android docs. Other platforms →&nbsp;
 <a href="/docs/ios/crash-reports/app-hangs/">iOS</a>&nbsp;
 <a href="/docs/react/crash-reports/app-hangs/">React Native</a>&nbsp;
 <a href="/docs/flutter/crash-reports/app-hangs/">Flutter</a>&nbsp;
-<a href="/docs/web/crash-reports/app-hangs/">Web</a>&nbsp;
 </p>
 
 ## Introduction

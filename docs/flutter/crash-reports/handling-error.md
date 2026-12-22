@@ -10,7 +10,6 @@ You're viewing the Flutter docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/handling-error">iOS</a>&nbsp;
 <a href="/docs/android/crash-reports/handling-error">Android</a>&nbsp;
 <a href="/docs/react/crash-reports/handling-error">React Native</a>&nbsp;
-<a href="/docs/web/crash-reports/handling-error">Web</a>&nbsp;
 </p>
 
 ## Introduction
