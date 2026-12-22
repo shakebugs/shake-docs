@@ -13,6 +13,7 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/handling-error">Android</a>&nbsp;
 <a href="/docs/flutter/crash-reports/handling-error">Flutter</a>&nbsp;
 <a href="/docs/react/crash-reports/handling-error">React Native</a>&nbsp;
+<a href="/docs/web/crash-reports/handling-error">Web</a>&nbsp;
 </p>
 
 
