@@ -26,13 +26,25 @@ What would you like us to build next? Upvote upcoming features and suggest new i
 
 Shake now reports crashes in your web app. Uncaught errors are sent to the **Crashes** tab on your Shake dashboard, and you can ask your users to describe them. Learn more in [Crash reports](/web/crash-reports/overview).
 
-Shake also detects app hangs in Chrome, Edge and other Chromium browsers. Learn more in [App hangs](/web/crash-reports/app-hangs).
+So that an error repeated in a loop doesn't flood your dashboard, the same error within a second is reported once, and at most 10 errors are reported each time your page loads. Learn more in [Repeated errors](/web/crash-reports/overview#repeated-errors).
+
+React, Next.js, Vue, Nuxt, Svelte, SvelteKit and Angular catch some errors themselves, so they never reach Shake as uncaught errors. Add the Shake plugin of your framework to report them too. Learn more in [Framework errors](/web/crash-reports/framework-errors).
+
+Shake also detects app hangs in Chrome, Edge and other Chromium browsers. App hangs also show in the activity history of your reports. Learn more in [App hangs](/web/crash-reports/app-hangs).
 
 Upload your source maps to see readable stack traces. The `@shakebugs/source-maps` plugin uploads them after every Vite or webpack build, and its command works with any build tool. Learn more in [Debug files](/web/crash-reports/debug-files).
 
+You can now turn user feedback off with `Shake.config.isUserFeedbackEnabled`. The floating button is hidden and Shake doesn't open, while crashes and app hangs are still reported.
+
+Your custom theme now overrides Shake's CSS variables without the `!important` flag, whether your CSS loads before or after Shake's. Themes that already use it keep working. Learn more in [Custom branding](/web/configuration-and-data/custom-branding).
+
 #### Bug fixes
 
+Screenshots now show gradient text, `filter`, `backdrop-filter`, `mix-blend-mode`, `mask-image` and `letter-spacing` correctly.
+
 Fixed screenshots failing on pages that style pseudo-elements of images or form fields.
+
+Only HTTP and HTTPS requests are now added to the session data. `data:` and `blob:` URLs never reach a server, so they're left out.
 
 ## 4.0.1
 <span class="tag-button">October 12, 2026</span>&nbsp;&nbsp;
