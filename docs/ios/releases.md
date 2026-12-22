@@ -19,12 +19,30 @@ Other platforms → &nbsp;
 What would you like us to build next? Upvote upcoming features and suggest new ideas on the [Public feedback board](https://feedback.shakebugs.com/).
 
 ## 18.2.0
-<span class="tag-button">November 13, 2026</span>&nbsp;&nbsp;
+<span class="tag-button">December 22, 2026</span>&nbsp;&nbsp;
 <span class="tag-button green-tag-button">Latest version</span>
 
 #### What's new
 
+iOS 15.0 is now the minimum supported version, since Xcode 27 doesn't build apps for older versions.
+
 We added support for React Native and Flutter crash reporting.
+
+The activity history now shows crashes and app hangs. A hang is added when it's detected, and again when your app recovers or is terminated while frozen. Every crash report's activity history ends with its crash.
+
+You can now detect app hangs while a debugger is attached, to test them while debugging. It's off by default, turn it on with `isAnrDetectionWithDebuggerEnabled`. Learn more in [App hangs](/ios/crash-reports/app-hangs#detect-while-debugging).
+
+Errors you report with `Shake.handleError` are now limited, so an error reported in a loop doesn't flood your dashboard. The same error within a second is reported once, and at most 10 errors are reported each time your app runs. Learn more in [Repeated errors](/ios/crash-reports/overview#repeated-errors).
+
+#### Bug fixes
+
+On iOS 26 and later, the back button on Shake screens responds to taps, the large title shows after you move between screens, and the back arrow, the unread dot and the navigation bar buttons look right.
+
+Reports show the total memory of the device again. Since 18.0.0 they showed the free memory instead.
+
+A crash that happens while Shake is open is now reported without a screenshot and a screen recording. Before, the report could get a screenshot of Shake and the screen recording your user was making for a bug report.
+
+Only HTTP and HTTPS requests are now added to the session data. `data:` and `blob:` URLs never reach a server, so they're left out.
 
 ## 18.1.0
 <span class="tag-button">October 27, 2026</span>&nbsp;&nbsp;
