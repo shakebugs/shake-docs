@@ -18,8 +18,9 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 
 :::note
 
-By not using a dependency manager like CocoaPods, you won't be able to use the simple `pod update Shake` command to
-always pull the latest version of Shake into your app. Instead, you will have to repeat the the first step described below.
+Without a dependency manager, you can't update Shake with a single command.
+To move to a new version, you'll have to repeat the first step described below.
+We recommend [Swift Package Manager](/docs/ios/install/spm) instead.
 
 :::
 

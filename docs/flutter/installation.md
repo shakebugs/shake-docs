@@ -49,6 +49,15 @@ import FlutterVersionBlock from '@site/src/base/FlutterVersionBlock';
 
 <FlutterVersionBlock></FlutterVersionBlock>
 
+### iOS
+
+On Flutter 3.44 and newer, Swift Package Manager is on by default and adds the Shake iOS SDK to your app from GitHub.
+
+If your app installs plugins with CocoaPods instead (Flutter older than 3.44, or Swift Package Manager turned off),
+the first `pod install` downloads the Shake iOS SDK from GitHub. Later installs reuse the download and work offline.
+
+Either way, the machine that builds your app needs access to github.com.
+
 ## Initialize Shake
 
 Call `Shake.start()` method in your _main.dart_ file.

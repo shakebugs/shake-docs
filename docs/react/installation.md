@@ -50,9 +50,22 @@ Install pods from the project root directory:
 cd ios && pod install && cd ..
 ```
 
-import ReactVersion from '@site/src/base/ReactVersion';
+The first `pod install` downloads the Shake iOS SDK from GitHub, so the machine running it needs access to github.com.
+Later installs reuse the download and work offline.
 
-After the installation also run `pod update Shake` to be perfectly sure that you're using the latest Shake <ReactVersion/>.
+:::caution `@shakebugs/react-native-shake` 18.2.0
+
+CocoaPods Trunk became read-only on December 2nd 2026, and version 18.2.0 still expects the Shake iOS SDK from there.
+If you use 18.2.0, add this line to the `target` block of your _ios/Podfile_ and run `pod install` again:
+
+```ruby title="Podfile"
+// highlight-next-line
+pod 'Shake', :git => 'https://github.com/shakebugs/shake-ios.git', :tag => '18.2.0'
+```
+
+Newer versions download the SDK themselves. Remove this line when you update, or your app gets the Shake iOS SDK twice.
+
+:::
 
 
 ### Expo

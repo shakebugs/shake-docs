@@ -15,6 +15,12 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/chrome-extension/installation">Chrome extension</a>&nbsp;
 </p>
 
+:::tip
+
+Swift Package Manager is the recommended way to add Shake to your iOS app.
+[CocoaPods](/docs/ios/install/cocoapods) is still supported for existing projects.
+
+:::
 
 ## Create a new app on Dashboard
 
@@ -30,18 +36,31 @@ Visit your [Shake Dashboard](https://app.shakebugs.com) and add a new Native iOS
 
 Once you're done, you're ready to proceed with the steps below.
 
-## Install the Shake Package
+## Add the Shake package
 
-Select _File → Add Package Dependencies..._. Enter the Shake repository URL when prompted:
+In Xcode, select _File → Add Package Dependencies..._ and paste the Shake repository URL into the search field:
 
-```swift"
+```text
 // highlight-next-line
 https://github.com/shakebugs/shake-ios
 ```
 
-Choose the appropriate cloning details and optionally specify the exact Shake version or branch.
+Keep the _Up to Next Major Version_ dependency rule, click _Add Package_,
+and add the _Shake_ product to your app target.
 
-Click _Finish_ to add Shake to your project.
+import IosSpmBlock from '@site/src/base/IosSpmBlock';
+import IosVersion from '@site/src/base/IosVersion';
+
+If you're adding Shake to a Swift package instead of an app project, add it to your _Package.swift_:
+
+<IosSpmBlock/>
+
+### Updating Shake
+
+To move to the latest Shake version (<IosVersion/>), select _File → Packages → Update to Latest Package Versions_ in Xcode.
+
+Xcode saves the exact Shake version it resolved in _Package.resolved_.
+Commit that file so your whole team and your CI build the same Shake version.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -108,30 +127,6 @@ To avoid swizzling conflicts, call `Shake.start()` before initializing other fra
 :::
 
 Build and run your project by selecting _Run → Run_ in the menu bar.
-
-### A know issue and a temporary workaround
-
-:::note
-
-Shake is distributed as a binary framework. There is a [known issue](https://bugs.swift.org/browse/SR-13343)
-with SPM signing the binary packages which will pop up when running your app on the real device.
-The issue has been fixed in the Xcode Version 12.2 beta 3.
-
-:::
-
-Select your app target, and add a new _Copy Files phase_ to the _Build Phases_.
-Make sure to change the destination to _Frameworks_ folder.
-
-Add a new _Run Script_ phase and paste the following script to force the deep signing of frameworks with your own identity:
-
-```script"
-// highlight-start
-find "${CODESIGNING_FOLDER_PATH}" -name '*.framework' -print0 | while read -d $'\0' framework
-do
-    codesign --force --deep --sign "${EXPANDED_CODE_SIGN_IDENTITY}" --preserve-metadata=identifier,entitlements --timestamp=none "${framework}"
-done
-// highlight-end
-```
 
 ## Conditional initialization
 

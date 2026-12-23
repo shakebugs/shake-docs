@@ -1,10 +1,11 @@
 ---
 id: cocoapods
-title: CocoaPods
+title: CocoaPods (legacy)
+sidebar_label: CocoaPods (legacy)
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-> Learn how to add Shake to your iOS app using CocoaPods.
+> Learn how to add Shake to an iOS app that already uses CocoaPods.
 
 <p class="p2 mt-40">
 You're viewing the iOS docs. Other platforms → &nbsp;
@@ -16,18 +17,21 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 </p>
 
 
-:::note
+:::caution CocoaPods is a legacy installation method
 
-Not using CocoaPods yet? Follow their brief [installation guide](https://guides.cocoapods.org/using/getting-started.html#installation),
-then run `pod init` in the root of your project and you're done — let's move on.
+CocoaPods Trunk became read-only on December 2nd 2026, so new Shake versions are no longer published there.
+The last Shake version available as plain `pod 'Shake'` is 18.1.0.
+This page shows how to install new versions straight from the Shake GitHub repository, for projects that already use CocoaPods.
+
+For new projects, use [Swift Package Manager](/docs/ios/install/spm).
+To move an existing project, see [Moving to Swift Package Manager](#moving-to-swift-package-manager).
 
 :::
 
 :::note
 
-Shake SDK is distributed as a binary package, more specifically an XCFramework.
-CocoaPods added support for XCFrameworks in the 1.9 beta release, so make sure your CocoaPods installation is
-running with version no lower than 1.9.
+Shake SDK is distributed as a binary package, more specifically an XCFramework,
+so make sure you're running CocoaPods 1.9 or newer.
 
 :::
 
@@ -49,6 +53,7 @@ Once you're done, you're ready to proceed with the steps below.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import IosPodBlock from '@site/src/base/IosPodBlock';
 
 <Tabs
 groupId="ios"
@@ -61,21 +66,13 @@ values={[
 
 <TabItem value="objectivec">
 
-```objectivec title="Podfile"
-// highlight-next-line
-pod 'Shake'
-```
+<IosPodBlock/>
 
 </TabItem>
 
 <TabItem value="swift">
 
-```swift title="Podfile"
-// highlight-start
-use_frameworks!
-pod 'Shake'
-// highlight-end
-```
+<IosPodBlock useFrameworks/>
 
 </TabItem>
 </Tabs>
@@ -83,7 +80,8 @@ pod 'Shake'
 import IosVersion from '@site/src/base/IosVersion';
 
 Then, run the `pod install` command in your terminal.
-After the installation also run `pod update Shake` to be perfectly sure that you're using the latest Shake <IosVersion/>.
+
+To update Shake later, change the `:tag` to the new version (the latest is <IosVersion/>) and run `pod update Shake`.
 
 ## Initialize Shake
 
@@ -232,3 +230,11 @@ As the next step, try the three most popular SDK customizations:
         <p><a href="/docs/ios/configuration-and-data/ticket-metadata">Custom Ticket data</a></p>
     </div>
 </div>
+
+## Moving to Swift Package Manager
+
+1. Remove the `pod 'Shake'` line from your _Podfile_ and run `pod install`.
+2. Add Shake with Swift Package Manager as described in [Add the Shake package](/docs/ios/install/spm#add-the-shake-package).
+3. Build your app. Your Shake code stays the same, since `import Shake` and `@import Shake` work with both.
+
+If Shake was the only pod in your project, you can also [remove CocoaPods](https://github.com/CocoaPods/cocoapods-deintegrate) from it.
