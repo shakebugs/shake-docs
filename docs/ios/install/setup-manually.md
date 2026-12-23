@@ -89,7 +89,7 @@ import UIKit
 // highlight-next-line
 import Shake
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
@@ -111,7 +111,7 @@ To avoid swizzling conflicts, call `Shake.start()` before initializing other fra
 
 :::
 
-Build and run your project by selecting _Run → Run_ in the menu bar.
+Build and run your project by selecting _Product → Run_ in the menu bar.
 
 ## Conditional initialization
 

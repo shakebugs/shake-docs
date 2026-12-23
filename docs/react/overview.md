@@ -89,7 +89,7 @@ The [latest available Shake SDK version](/docs/react/releases) is <ReactVersion/
 
 ## Minimum requirements
 Shake SDK works on:
-* React Native 0.56 or newer
+* React Native 0.71 or newer
 * Android 5.0 or newer
 * iOS 15.0 or newer
 

@@ -15,11 +15,6 @@ You're viewing the Flutter docs. Other platforms → &nbsp;
 <a href="/docs/chrome-extension/installation">Chrome extension</a>&nbsp;
 </p>
 
-:::note
-Shake supports post Flutter 1.12 projects. If your project was created with the older version
-of Flutter, please migrate your project to the new Android APIs via [official guide](https://flutter.dev/go/android-project-migration) first.
-:::
-
 ## Create a new app on Dashboard
 
 Visit your [Shake Dashboard](https://app.shakebugs.com) and add a new Android/iOS Flutter app by clicking the *Add new app* button located in the bottom right corner.
