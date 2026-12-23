@@ -18,8 +18,8 @@ Other platforms → &nbsp;
 
 What would you like us to build next? Upvote upcoming features and suggest new ideas on the [Public feedback board](https://feedback.shakebugs.com/).
 
-## 18.2.0
-<span class="tag-button">December 22, 2026</span>&nbsp;&nbsp;
+## 18.2.1
+<span class="tag-button">December 23, 2026</span>&nbsp;&nbsp;
 <span class="tag-button green-tag-button">Latest version</span>
 
 #### What's new
@@ -43,6 +43,8 @@ On iOS 26 and later, the back button on Shake screens responds to taps, the larg
 On iOS, reports show the total memory of the device again. Since 18.0.0 they showed the free memory instead.
 
 Only HTTP and HTTPS requests are now added to the session data. `data:` and `blob:` URLs never reach a server, so they're left out.
+
+`pod install` works without CocoaPods Trunk, which is now read-only. The first `pod install` downloads the Shake iOS SDK from GitHub. Version 18.2.0 needed an extra line in your _Podfile_ for this, so use 18.2.1 instead.
 
 ## 18.0.1
 <span class="tag-button">November 2, 2026</span>&nbsp;&nbsp;
