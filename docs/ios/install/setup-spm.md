@@ -36,31 +36,18 @@ Visit your [Shake Dashboard](https://app.shakebugs.com) and add a new Native iOS
 
 Once you're done, you're ready to proceed with the steps below.
 
-## Add the Shake package
+## Install the Shake Package
 
-In Xcode, select _File → Add Package Dependencies..._ and paste the Shake repository URL into the search field:
+Select _File → Add Package Dependencies..._. Enter the Shake repository URL when prompted:
 
-```text
+```swift"
 // highlight-next-line
 https://github.com/shakebugs/shake-ios
 ```
 
-Keep the _Up to Next Major Version_ dependency rule, click _Add Package_,
-and add the _Shake_ product to your app target.
+Choose the appropriate cloning details and optionally specify the exact Shake version or branch.
 
-import IosSpmBlock from '@site/src/base/IosSpmBlock';
-import IosVersion from '@site/src/base/IosVersion';
-
-If you're adding Shake to a Swift package instead of an app project, add it to your _Package.swift_:
-
-<IosSpmBlock/>
-
-### Updating Shake
-
-To move to the latest Shake version (<IosVersion/>), select _File → Packages → Update to Latest Package Versions_ in Xcode.
-
-Xcode saves the exact Shake version it resolved in _Package.resolved_.
-Commit that file so your whole team and your CI build the same Shake version.
+Click _Add Package_ to add Shake to your project.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

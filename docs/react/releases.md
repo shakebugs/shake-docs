@@ -44,8 +44,6 @@ On iOS, reports show the total memory of the device again. Since 18.0.0 they sho
 
 Only HTTP and HTTPS requests are now added to the session data. `data:` and `blob:` URLs never reach a server, so they're left out.
 
-`pod install` works without CocoaPods Trunk, which is now read-only. The first `pod install` downloads the Shake iOS SDK from GitHub. Version 18.2.0 needed an extra line in your _Podfile_ for this, so use 18.2.1 instead.
-
 ## 18.0.1
 <span class="tag-button">November 2, 2026</span>&nbsp;&nbsp;
 

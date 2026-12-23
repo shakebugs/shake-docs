@@ -26,6 +26,8 @@ What would you like us to build next? Upvote upcoming features and suggest new i
 
 iOS 15.0 is now the minimum supported version, since Xcode 27 doesn't build apps for older versions.
 
+CocoaPods is now a legacy installation method. CocoaPods Trunk became read-only on December 2nd 2026, so this version isn't published there, and `pod 'Shake'` stays on 18.1.0. We recommend adding Shake with [Swift Package Manager](/ios/install/spm). If you keep using CocoaPods, install Shake from GitHub as described in [CocoaPods](/ios/install/cocoapods).
+
 We added support for React Native and Flutter crash reporting.
 
 The activity history now shows crashes and app hangs. A hang is added when it's detected, and again when your app recovers or is terminated while frozen. Every crash report's activity history ends with its crash.

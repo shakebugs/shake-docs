@@ -234,7 +234,7 @@ As the next step, try the three most popular SDK customizations:
 ## Moving to Swift Package Manager
 
 1. Remove the `pod 'Shake'` line from your _Podfile_ and run `pod install`.
-2. Add Shake with Swift Package Manager as described in [Add the Shake package](/docs/ios/install/spm#add-the-shake-package).
+2. Add Shake with Swift Package Manager as described in [Install the Shake Package](/docs/ios/install/spm#install-the-shake-package).
 3. Build your app. Your Shake code stays the same, since `import Shake` and `@import Shake` work with both.
 
 If Shake was the only pod in your project, you can also [remove CocoaPods](https://github.com/CocoaPods/cocoapods-deintegrate) from it.
