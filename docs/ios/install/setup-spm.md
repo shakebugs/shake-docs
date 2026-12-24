@@ -15,13 +15,6 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/chrome-extension/installation">Chrome extension</a>&nbsp;
 </p>
 
-:::tip
-
-Swift Package Manager is the recommended way to add Shake to your iOS app.
-[CocoaPods](/docs/ios/install/cocoapods) is still supported for existing projects.
-
-:::
-
 ## Create a new app on Dashboard
 
 Visit your [Shake Dashboard](https://app.shakebugs.com) and add a new Native iOS app by clicking the *Add new app* button located in the bottom right corner.
