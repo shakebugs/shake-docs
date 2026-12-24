@@ -44,7 +44,8 @@ To get you started, here are just two examples:
 
 ## Shared configuration
 
-Feedback module pulls your [Configuration and data](/react/configuration-and-data/overview.md) settings.
+Just like the [Crashes](/react/crash-reports/overview.md) module, the Feedback module pulls your
+[Configuration and data](/react/configuration-and-data/overview.md) settings.
 
 This means that all user feedback comes to you with an [auto screenshot](/react/configuration-and-data/auto-screenshot.md),
 an [auto screen recording](/react/configuration-and-data/auto-screen-recording.md)

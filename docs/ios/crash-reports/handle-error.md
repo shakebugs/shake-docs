@@ -9,8 +9,10 @@ import TabItem from '@theme/TabItem';
 >Make great use of error handling and document these errors.
 
 <p class="p2 mt-40">
-You're viewing the iOS docs. Other platform → &nbsp;
+You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/android/crash-reports/handling-error">Android</a>&nbsp;
+<a href="/docs/flutter/crash-reports/handling-error">Flutter</a>&nbsp;
+<a href="/docs/react/crash-reports/handling-error">React Native</a>&nbsp;
 </p>
 
 
@@ -20,6 +22,11 @@ You're viewing the iOS docs. Other platform → &nbsp;
 Shake allows you to report those caught errors and group them together.
 These non-fatal error reports will have all of the same 
 contextual information as crash reports and will act as an extension to the crash reporting feature.
+
+Non-fatal errors are sent to you silently. Shake never asks your user to describe them.
+They're [limited](/ios/crash-reports/overview#repeated-errors) so that an error
+reported in a loop doesn't flood your dashboard.
+Errors are reported only while [crash reporting is enabled](/ios/crash-reports/enable).
 
 :::note
 Avoid using unique values for error *clusterID*  as that would cause a large number of reported errors to stay

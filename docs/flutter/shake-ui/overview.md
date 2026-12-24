@@ -60,6 +60,20 @@ There, they have a **Submit feedback** button that opens Shake's [Home screen](/
 />
 </table>
 
+### Internal and production crash reporting
+
+Lastly, Shake can open automatically after your app crashes.
+[Enable Crashes](/flutter/crash-reports/enable.md) and [enable the Ask for crash description sheet](/flutter/crash-reports/ask-for-description.md)
+so your users can describe what happened before your app crashed on them:
+
+<table class="media-container mt-40 mb-40">
+<img
+  alt="Open Shake New ticket screen after the crash"
+  width="520"
+  src={useBaseUrl('screens/crash-report-options-pointer.svg')}
+/>
+</table>
+
 ## Design and customizations
 
 Shake supports dark and light mode out of the box, there is no need to code anything.

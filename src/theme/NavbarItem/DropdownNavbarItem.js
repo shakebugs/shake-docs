@@ -13,6 +13,8 @@ import {
 import NavbarItem from '@theme/NavbarItem';
 import NavbarNavLink from '@theme/NavbarItem/NavbarNavLink'
 import {useLocation} from "@docusaurus/router";
+import {useAllDocsData} from '@docusaurus/plugin-content-docs/client';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 const dropdownLinkActiveClass = 'dropdown__link--active';
 
 function isItemActive(item, localPathname) {
@@ -44,10 +46,41 @@ function getActiveLabel(items, defaultLabel) {
     return activeItem?.label ?? defaultLabel;
 }
 
+/**
+ * Points each platform item to the current page on that platform, if it exists.
+ */
+function usePlatformItems(items) {
+  const {pathname} = useLocation();
+  const allDocsData = useAllDocsData();
+  const {siteConfig} = useDocusaurusContext();
+  const toPlatformPath = (basePath) => siteConfig.baseUrl.replace(/\/$/, '') + basePath;
+  const activeItem = items.find((item) => {
+    if (!item.activeBasePath) return false;
+    const platformPath = toPlatformPath(item.activeBasePath);
+    return pathname === platformPath || pathname.startsWith(`${platformPath}/`);
+  });
+  if (!activeItem) return items;
+  const activePlatformPath = toPlatformPath(activeItem.activeBasePath);
+
+  const docPaths = new Set(
+    Object.values(allDocsData).flatMap((plugin) =>
+      plugin.versions.flatMap((version) => version.docs.map((doc) => doc.path)),
+    ),
+  );
+  const normalizedPathname = pathname.replace(/\/+$/, '');
+
+  return items.map((item) => {
+    if (!item.activeBasePath) return item;
+    const candidate = toPlatformPath(item.activeBasePath) + normalizedPathname.slice(activePlatformPath.length);
+    return docPaths.has(candidate) ? {...item, to: candidate} : item;
+  });
+}
+
 export function DropdownNavbarItemDesktop({label, items, position, className, ...props}) {
   const dropdownRef = useRef(null);
   const dropdownMenuRef = useRef(null);
   const [showDropdown, setShowDropdown] = useState(false);
+  const platformItems = usePlatformItems(items);
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!dropdownRef.current || dropdownRef.current.contains(event.target)) {
@@ -88,11 +121,11 @@ export function DropdownNavbarItemDesktop({label, items, position, className, ..
         {props.children ?? ""}
       </NavbarNavLink>
       <ul ref={dropdownMenuRef} className="dropdown__menu">
-        {items.map((childItemProps, i) => (
+        {platformItems.map((childItemProps, i) => (
           <NavbarItem
             isDropdownItem
             onKeyDown={(e) => {
-              if (i === items.length - 1 && e.key === 'Tab') {
+              if (i === platformItems.length - 1 && e.key === 'Tab') {
                 e.preventDefault();
                 setShowDropdown(false);
                 const nextNavbarItem = dropdownRef.current.nextElementSibling;
@@ -120,6 +153,7 @@ function DropdownNavbarItemMobile({
   ...props
 }) {
   const localPathname = useLocation()
+  const platformItems = usePlatformItems(items);
   const containsActive = containsActiveItems(items, localPathname.pathname);
   const {collapsed, toggleCollapsed, setCollapsed} = useCollapsible({
     initialState: () => !containsActive,
@@ -147,7 +181,7 @@ function DropdownNavbarItemMobile({
         {props.children ?? "Pero"}
       </NavbarNavLink>
       <Collapsible lazy as="ul" className="menu__list" collapsed={collapsed}>
-        {items.map((childItemProps, i) => (
+        {platformItems.map((childItemProps, i) => (
           <NavbarItem
             mobile
             isDropdownItem

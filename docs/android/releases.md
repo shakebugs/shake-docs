@@ -17,9 +17,30 @@ Other platforms →&nbsp;
 
 What would you like us to build next? Upvote upcoming features and suggest new ideas on the [Public feedback board](https://feedback.shakebugs.com/).
 
+## 18.2.0
+<span class="tag-button">December 22, 2026</span>&nbsp;&nbsp;
+<span class="tag-button green-tag-button">Latest version</span>
+
+#### What's new
+
+We added support for React Native and Flutter crash reporting.
+
+The activity history now shows crashes and ANRs. An ANR is added when it's detected, and again when your app recovers or is terminated while frozen. Every crash report's activity history ends with its crash.
+
+You can now detect ANRs while a debugger is attached, to test them while debugging. It's off by default, turn it on with `setAnrDetectionWithDebuggerEnabled`. Learn more in [ANRs](/android/crash-reports/anrs#detect-while-debugging).
+
+Errors you report with `Shake.handleError` are now limited, so an error reported in a loop doesn't flood your dashboard. The same error within a second is reported once, and at most 10 errors are reported each time your app runs. Learn more in [Repeated errors](/android/crash-reports/overview#repeated-errors).
+
+#### Bug fixes
+
+A crash that happens while Shake is open is now reported, without a screenshot and a screen recording. Before, it was skipped.
+
+Only HTTP and HTTPS requests are now added to the session data. `data:` and `blob:` URLs never reach a server, so they're left out.
+
+The mapping upload task now runs only for variants with minification on, so an old mapping file left in the build directory is no longer uploaded. Learn more in [Deobfuscate](/android/crash-reports/deobfuscation).
+
 ## 18.1.0
 <span class="tag-button">October 27, 2026</span>&nbsp;&nbsp;
-<span class="tag-button green-tag-button">Latest version</span>
 
 #### What's new
 

@@ -18,8 +18,9 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 
 :::note
 
-By not using a dependency manager like CocoaPods, you won't be able to use the simple `pod update Shake` command to
-always pull the latest version of Shake into your app. Instead, you will have to repeat the the first step described below.
+Without a dependency manager, you can't update Shake with a single command.
+To move to a new version, you'll have to repeat the first step described below.
+We recommend [Swift Package Manager](/docs/ios/install/spm) instead.
 
 :::
 
@@ -39,12 +40,11 @@ Once you're done, you're ready to proceed with the steps below.
 
 ## Download Shake from GitHub
 
-Visit [Shake iOS SDK GitHub repo](https://github.com/shakebugs/shake-ios)
-→ _Download ZIP_
-→ copy _Shake.framework_ folder into your Xcode project
-→ drag the copied _Shake.xcframework_ into _Frameworks, Libraries, and Embedded content_ section of your project _Target_ general settings.
-
-Make sure that _Embed&Sign_ option is selected for the _Shake.xcframework_.
+1. Visit [Shake iOS SDK GitHub repo](https://github.com/shakebugs/shake-ios) and click _Code → Download ZIP_.
+To get a specific version, download its ZIP from the [tags](https://github.com/shakebugs/shake-ios/tags) page instead.
+2. Unzip it and copy the _Sources/Shake.xcframework_ folder into your project folder.
+3. Drag the copied _Shake.xcframework_ into the _Frameworks, Libraries, and Embedded Content_ section of your app target's _General_ settings.
+4. Make sure that _Embed & Sign_ is selected for _Shake.xcframework_.
 
 ## Initialize Shake
 
@@ -88,11 +88,11 @@ import UIKit
 // highlight-next-line
 import Shake
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
             // highlight-next-line
             Shake.start(apiKey: "app-api-key")
             return true
@@ -110,7 +110,7 @@ To avoid swizzling conflicts, call `Shake.start()` before initializing other fra
 
 :::
 
-Build and run your project by selecting _Run → Run_ in the menu bar.
+Build and run your project by selecting _Product → Run_ in the menu bar.
 
 ## Conditional initialization
 
@@ -191,7 +191,7 @@ As the next step, try the three most popular SDK customizations:
         <p><a href="/docs/ios/configuration-and-data/activity-history">Tweak logging to your debugging needs</a></p>
     </div>
     <div>
-        <img src="/docs/img/crash-reporting@2x.png" alt="Turn on app crash detection"/>
-        <p><a href="/docs/ios/crash-reports/overview">Turn on crash detection</a></p>
+        <img src="/docs/img/feature-custom-ticket-data@2x.png" alt="Custom Ticket data"/>
+        <p><a href="/docs/ios/configuration-and-data/ticket-metadata">Custom Ticket data</a></p>
     </div>
 </div>

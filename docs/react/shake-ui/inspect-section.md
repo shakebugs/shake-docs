@@ -6,6 +6,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 > Before submitting a ticket, your users can freely inspect [Data attached by default](react/configuration-and-data/data-attached-by-default.md),
 [Ticket metadata](react/configuration-and-data/ticket-metadata.md) and [User metadata](react/users/update-user-metadata.md).
+In case of a [Crash report](/react/crash-reports/ask-for-description/#enable), they can also inspect its stack trace.
 
 <p class="p2 mt-40">
 You're viewing the React Native docs. Other platforms → &nbsp;

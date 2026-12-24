@@ -18,9 +18,34 @@ Other platforms → &nbsp;
 
 What would you like us to build next? Upvote upcoming features and suggest new ideas on the [Public feedback board](https://feedback.shakebugs.com/).
 
+## 18.2.1
+<span class="tag-button">December 23, 2026</span>&nbsp;&nbsp;
+<span class="tag-button green-tag-button">Latest version</span>
+
+#### What's new
+
+Shake now reports crashes in your JavaScript code. Uncaught errors are sent to the **Crashes** tab on your Shake dashboard, together with the crashes in the native part of your app, and you can ask your users to describe them. Learn more in [Crash reports](/react/crash-reports/overview).
+
+So that an error repeated in a loop doesn't flood your dashboard, the same error within a second is reported once, and at most 10 errors are reported each time your app runs. Learn more in [Repeated errors](/react/crash-reports/overview#repeated-errors).
+
+Upload your debug files to see readable stack traces. The `shake-upload-symbols` command uploads source maps, mapping and dSYM files, and the Expo config plugin does it on every build. Learn more in [Debug files](/react/crash-reports/debug-files).
+
+Shake also reports app hangs, moments when your app freezes. When the main thread or the JavaScript thread stops responding for longer than the threshold, a report is sent to the **Crashes** tab. Detection is on by default, and you can change it with `setAnrDetectionEnabled` and `setAnrThresholdMs`. To test it while debugging, turn on `setAnrDetectionWithDebuggerEnabled`. Learn more in [App hangs](/react/crash-reports/app-hangs).
+
+Crashes and app hangs also show in the activity history of your reports.
+
+iOS 15.0 is now the minimum supported version, since Xcode 27 doesn't build apps for older versions.
+
+#### Bug fixes
+
+On iOS 26 and later, the back button on Shake screens responds to taps, the large title shows after you move between screens, and the back arrow, the unread dot and the navigation bar buttons look right.
+
+On iOS, reports show the total memory of the device again. Since 18.0.0 they showed the free memory instead.
+
+Only HTTP and HTTPS requests are now added to the session data. `data:` and `blob:` URLs never reach a server, so they're left out.
+
 ## 18.0.1
 <span class="tag-button">November 2, 2026</span>&nbsp;&nbsp;
-<span class="tag-button green-tag-button">Latest version</span>
 
 #### Bug fixes
 

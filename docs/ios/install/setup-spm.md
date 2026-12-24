@@ -15,7 +15,6 @@ You're viewing the iOS docs. Other platforms → &nbsp;
 <a href="/docs/chrome-extension/installation">Chrome extension</a>&nbsp;
 </p>
 
-
 ## Create a new app on Dashboard
 
 Visit your [Shake Dashboard](https://app.shakebugs.com) and add a new Native iOS app by clicking the *Add new app* button located in the bottom right corner.
@@ -41,7 +40,7 @@ https://github.com/shakebugs/shake-ios
 
 Choose the appropriate cloning details and optionally specify the exact Shake version or branch.
 
-Click _Finish_ to add Shake to your project.
+Click _Add Package_ to add Shake to your project.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -85,11 +84,11 @@ import UIKit
 // highlight-next-line
 import Shake
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
             // highlight-next-line
             Shake.start(apiKey: "app-api-key")
             return true
@@ -107,31 +106,7 @@ To avoid swizzling conflicts, call `Shake.start()` before initializing other fra
 
 :::
 
-Build and run your project by selecting _Run → Run_ in the menu bar.
-
-### A know issue and a temporary workaround
-
-:::note
-
-Shake is distributed as a binary framework. There is a [known issue](https://bugs.swift.org/browse/SR-13343)
-with SPM signing the binary packages which will pop up when running your app on the real device.
-The issue has been fixed in the Xcode Version 12.2 beta 3.
-
-:::
-
-Select your app target, and add a new _Copy Files phase_ to the _Build Phases_.
-Make sure to change the destination to _Frameworks_ folder.
-
-Add a new _Run Script_ phase and paste the following script to force the deep signing of frameworks with your own identity:
-
-```script"
-// highlight-start
-find "${CODESIGNING_FOLDER_PATH}" -name '*.framework' -print0 | while read -d $'\0' framework
-do
-    codesign --force --deep --sign "${EXPANDED_CODE_SIGN_IDENTITY}" --preserve-metadata=identifier,entitlements --timestamp=none "${framework}"
-done
-// highlight-end
-```
+Build and run your project by selecting _Product → Run_ in the menu bar.
 
 ## Conditional initialization
 
@@ -212,7 +187,7 @@ As the next step, try the three most popular SDK customizations:
         <p><a href="/docs/ios/configuration-and-data/activity-history">Tweak logging to your debugging needs</a></p>
     </div>
     <div>
-        <img src="/docs/img/crash-reporting@2x.png" alt="Turn on app crash detection"/>
-        <p><a href="/docs/ios/crash-reports/overview">Turn on crash detection</a></p>
+        <img src="/docs/img/feature-custom-ticket-data@2x.png" alt="Custom Ticket data"/>
+        <p><a href="/docs/ios/configuration-and-data/ticket-metadata">Custom Ticket data</a></p>
     </div>
 </div>

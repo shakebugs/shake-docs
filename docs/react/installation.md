@@ -50,9 +50,8 @@ Install pods from the project root directory:
 cd ios && pod install && cd ..
 ```
 
-import ReactVersion from '@site/src/base/ReactVersion';
-
-After the installation also run `pod update Shake` to be perfectly sure that you're using the latest Shake <ReactVersion/>.
+The first `pod install` downloads the Shake iOS SDK from GitHub, so the machine running it needs access to github.com.
+Later installs reuse the download and work offline.
 
 
 ### Expo

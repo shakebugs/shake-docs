@@ -250,6 +250,19 @@ module.exports = {
         },
         {
           type: 'category',
+          label: 'Crashes',
+          items: [
+            'flutter/crash-reports/overview',
+            'flutter/crash-reports/enable',
+            'flutter/crash-reports/debug-files',
+            'flutter/crash-reports/test-it-out',
+            'flutter/crash-reports/ask-for-description',
+            'flutter/crash-reports/handling-error',
+            'flutter/crash-reports/app-hangs'
+          ]
+        },
+        {
+          type: 'category',
           label: 'Users',
           items: [
             'flutter/users/overview',
@@ -331,6 +344,19 @@ module.exports = {
             'react/user-feedback/invoke',
             'react/user-feedback/intro-message',
             'react/user-feedback/silent-user-feedback',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Crashes',
+          items: [
+            'react/crash-reports/overview',
+            'react/crash-reports/enable',
+            'react/crash-reports/debug-files',
+            'react/crash-reports/test-it-out',
+            'react/crash-reports/ask-for-description',
+            'react/crash-reports/handling-error',
+            'react/crash-reports/app-hangs'
           ]
         },
         {

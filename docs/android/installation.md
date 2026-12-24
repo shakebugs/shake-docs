@@ -196,7 +196,7 @@ As the next step, try the three most popular SDK customizations:
         <p><a href="/docs/android/configuration-and-data/activity-history">Tweak logging to your debugging needs</a></p>
     </div>
     <div>
-        <img src="/docs/img/crash-reporting@2x.png" alt="Turn on app crash detection"/>
-        <p><a href="/docs/android/crash-reports/overview">Turn on crash detection</a></p>
+        <img src="/docs/img/feature-custom-ticket-data@2x.png" alt="Custom Ticket data"/>
+        <p><a href="/docs/android/configuration-and-data/ticket-metadata">Custom Ticket data</a></p>
     </div>
 </div>

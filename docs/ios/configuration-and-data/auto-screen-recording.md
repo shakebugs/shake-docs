@@ -66,9 +66,7 @@ Shake.configuration.isAutoVideoRecordingEnabled = true
 Duration of the auto-attached screen recording is 15 seconds.
 
 :::note
-Screen recording works on iOS 13+ devices only.
-
-It may also not work on iOS simulator and could produce console warnings.
+Screen recording may not work on iOS simulator and could produce console warnings.
 :::
 
 ## Privacy

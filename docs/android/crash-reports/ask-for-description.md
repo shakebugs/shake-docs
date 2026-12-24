@@ -7,11 +7,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs'; 
 import TabItem from '@theme/TabItem';
 
->On the first app launch after the crash, you decide whether or not you want Shake to ask your user to describe the crash.
+>You decide whether or not you want Shake to ask your user to describe the crash.
 
 <p class="p2 mt-40">
-You're viewing the Android docs. Other platform →&nbsp;
+You're viewing the Android docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/ask-for-description">iOS</a>&nbsp;
+<a href="/docs/flutter/crash-reports/ask-for-description">Flutter</a>&nbsp;
+<a href="/docs/react/crash-reports/ask-for-description">React Native</a>&nbsp;
 </p>
 
 
@@ -61,6 +63,12 @@ Shake.setAskForCrashDescription(true)
 ```
 
 </TabItem></Tabs>
+
+## When the sheet is shown
+
+The crash closes your app, so the sheet is shown on the first app launch after the crash.
+
+Errors you report with `Shake.handleError` never show the sheet.
 
 ## What happens next
 

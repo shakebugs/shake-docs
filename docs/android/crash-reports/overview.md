@@ -8,8 +8,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 offering loads of contextual data to help you fix them fast.
 
 <p class="p2 mt-40">
-You're viewing the Android docs. Other platform →&nbsp;
+You're viewing the Android docs. Other platforms → &nbsp;
 <a href="/docs/ios/crash-reports/overview">iOS</a>&nbsp;
+<a href="/docs/flutter/crash-reports/overview">Flutter</a>&nbsp;
+<a href="/docs/react/crash-reports/overview">React Native</a>&nbsp;
 </p>
 
 ## Introduction
@@ -25,6 +27,26 @@ When this module is [enabled](/android/crash-reports/enable) and your user opens
   src={useBaseUrl('screens/crash-report-options@2x.png')}
 />
 </table>
+
+## What Shake reports
+
+Shake reports uncaught exceptions in the Java and Kotlin code of your app.
+Crashes in native C or C++ code (NDK) aren't reported.
+Exceptions you catch yourself aren't reported automatically,
+see [how to report them](/android/crash-reports/handling-error).
+
+## Repeated errors
+
+A crash closes your app, so the same crash is reported at most once each time your app runs.
+
+Errors you report with [`Shake.handleError`](/android/crash-reports/handling-error) don't close your app,
+so the same error can be reported again and again, in a loop for example. To keep one bug from flooding your dashboard,
+Shake limits these reports:
+
+* **The same error within a second is reported once.** An exception of the same type, with the same message, thrown from the same place
+within a second of its previous occurrence isn't reported again.
+An error that keeps repeating faster than that is reported only once.
+* **At most 10 errors are reported each time your app runs.** Errors skipped as repeats don't count.
 
 ## Shared configuration
 
