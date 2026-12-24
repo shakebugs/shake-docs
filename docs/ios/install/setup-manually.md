@@ -40,12 +40,11 @@ Once you're done, you're ready to proceed with the steps below.
 
 ## Download Shake from GitHub
 
-Visit [Shake iOS SDK GitHub repo](https://github.com/shakebugs/shake-ios)
-→ _Download ZIP_
-→ copy _Shake.framework_ folder into your Xcode project
-→ drag the copied _Shake.xcframework_ into _Frameworks, Libraries, and Embedded content_ section of your project _Target_ general settings.
-
-Make sure that _Embed&Sign_ option is selected for the _Shake.xcframework_.
+1. Visit [Shake iOS SDK GitHub repo](https://github.com/shakebugs/shake-ios) and click _Code → Download ZIP_.
+To get a specific version, download its ZIP from the [tags](https://github.com/shakebugs/shake-ios/tags) page instead.
+2. Unzip it and copy the _Sources/Shake.xcframework_ folder into your project folder.
+3. Drag the copied _Shake.xcframework_ into the _Frameworks, Libraries, and Embedded Content_ section of your app target's _General_ settings.
+4. Make sure that _Embed & Sign_ is selected for _Shake.xcframework_.
 
 ## Initialize Shake
 
@@ -93,7 +92,7 @@ import Shake
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
             // highlight-next-line
             Shake.start(apiKey: "app-api-key")
             return true
